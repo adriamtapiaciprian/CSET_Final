@@ -2,6 +2,7 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: 'Spongeboy Me Bob', sans-serif; 
 }
 
 /* log in page */
@@ -56,14 +57,6 @@
     border: 1px solid rgb(246, 70, 93);
     border-radius: 8px;
     background-color: #f8f3e6;
-}
-
-#email{
-    font-family: 'Spongeboy Me Bob', sans-serif;  
-}
-
-#password{
-    font-family: 'Spongeboy Me Bob', sans-serif;
 }
 
 .btn-solid{
@@ -175,14 +168,6 @@
     background-color: #f8f3e6;
 }
 
-#email{
-    font-family: 'Spongeboy Me Bob', sans-serif;  
-}
-
-#password{
-    font-family: 'Spongeboy Me Bob', sans-serif;
-}
-
 .btn-solid{
     border-color: red;
     background-color: red;
@@ -280,14 +265,6 @@
     border: 1px solid rgb(246, 70, 93);
     border-radius: 8px;
     background-color: #f8f3e6;
-}
-
-#email{
-    font-family: 'Spongeboy Me Bob', sans-serif;  
-}
-
-#password{
-    font-family: 'Spongeboy Me Bob', sans-serif;
 }
 
 .btn-solidManager{
