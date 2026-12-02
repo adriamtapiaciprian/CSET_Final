@@ -31,7 +31,6 @@ let menuItems = [
     name: "Pickle Lover Patty",
     description: "A delicious Krabby Patty with extra pickles, lettuce, tomato, and special sauce"
   },
-
   {
     available: true,
     category: "Sides",
@@ -64,7 +63,6 @@ let menuItems = [
     name: "Barnacle Rings",
     description: "A delicious side of crispy barnacle rings"
   },
-
   {
     available: true,
     category: "Combos",
@@ -97,7 +95,6 @@ let menuItems = [
     name: "Little Sailor Combo",
     description: "Mini Krabby Patty, small kelp fries, and juice"
   },
-
   {
     available: true,
     category: "Drinks",
@@ -130,7 +127,6 @@ let menuItems = [
     name: "Lagoon Lemonade",
     description: "Fresh lemonade with a sweet tropical flavor"
   },
-
   {
     available: true,
     category: "Specials",
@@ -180,3 +176,55 @@ let menuItems = [
     description: "A cheesy pizza topped with Krabby Patty pieces and special sauce"
   }
 ];
+
+// Shopping Cart
+let cart = [];
+
+// Add product to cart
+function addToCart(id) {
+  for (let i = 0; i < cart.length; i++) {
+    if (cart[i].id === id){
+      cart[i].quantity++;
+      return;
+    }
+}
+
+
+
+    for (let i = 0; i < menuItems.length; i++) {
+      if (menuItems[i].id === id) {
+
+          let cartItem = {
+              id: menuItems[i].id,
+              name: menuItems[i].name,
+              price: menuItems[i].price,
+              quantity: 1
+          };
+          cart.push(cartItem);
+      }
+  }
+}
+
+function removeFromCart(id){
+  for (let i = 0; i < cart.length; i++) {
+    if (cart[i].id === id){
+      cart[i].quantity--;
+
+      if (cart[i].quantity === 0){
+        cart.splice(i,1)
+        return;
+      }
+    }
+      
+  }
+}
+
+function calculateSubtotal(){
+  let subtotal = 0;
+  for (let i = 0; i < cart.length; i++) {
+    let itemTotal = cart[i].price*cart[i].quantity
+    subtotal = subtotal + itemTotal
+  }
+  return subtotal;
+}
+
