@@ -107,13 +107,6 @@
     padding-bottom: 20px
 }
 
-
-
-
-
-
-
-
 /* sign in page */
 
 .customerSignin{
@@ -215,13 +208,6 @@
     padding-bottom: 20px
 }
 
-
-
-
-
-
-
-
 /* manager Login */
 .ManagerLoginBody{
     background-color: beige;
@@ -287,4 +273,19 @@
     color: red;
     display: block;
     margin-top: 20px;
+}
+
+/* Manager Dashboard */
+.DashboardBody{
+    background-color: beige;
+    font-family: 'Spongeboy Me Bob', sans-serif;
+}
+
+.DashboardHeader{
+    color: red;
+    padding-top: 30px;
+    font-size: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
 }
