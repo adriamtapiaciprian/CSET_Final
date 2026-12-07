@@ -228,3 +228,10 @@ function calculateSubtotal(){
   return subtotal;
 }
 
+function calculateTotalItem(){
+  let totalItem = 0;
+  for (let i = 0; i < array.length; i++) {
+    
+    
+  }
+}
