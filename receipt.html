@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Order Receipt</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body>
+
+        <header class="site-header page-header">
+            <nav class="navbar">
+                <a href="home.html" class="logo">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
+
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+
+                <div class="nav-links">
+                    <a href="home.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="page-main">
+            <div class="receipt" id="receipt">
+                <p class="page-label">Thank you for your order</p>
+                <h1>Order Receipt</h1>
+
+                <p>Customer: <strong id="receiptName"></strong></p>
+                <p>Date: <span id="receiptDate"></span></p>
+                <p>Order type: <span id="receiptType"></span></p>
+                <p>Estimated time: <span id="receiptTime"></span></p>
+                <p>Payment: <span id="receiptPayment"></span></p>
+
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receiptItems">
+
+                    </tbody>
+                </table>
+
+                <div class="receipt-totals">
+                    <p>Subtotal: $<span id="receiptSubtotal">0.00</span></p>
+                    <p>Discount: -$<span id="receiptDiscount">0.00</span></p>
+                    <p>Tip: $<span id="receiptTip">0.00</span></p>
+                    <h3>Total: $<span id="receiptTotal">0.00</span></h3>
+                </div>
+
+                <div class="receipt-buttons">
+                    <button class="btn" onclick="window.print()">Print Receipt</button>
+                    <a href="menu.html">Back to Menu</a>
+                </div>
+            </div>
+        </main>
+
+        <script src="js/receipt.js"></script>
+    </body>
+</html>

@@ -1,9 +1,5 @@
-// Cart logic. Needs menuItems from data.js (load data.js first).
-
-// Shopping Cart
 let cart = [];
 
-// Load cart when changing pages
 let savedCart = localStorage.getItem("krustyKrabCart");
 if (savedCart !== null) {
   cart = JSON.parse(savedCart);
@@ -13,7 +9,6 @@ function saveCart() {
   localStorage.setItem("krustyKrabCart", JSON.stringify(cart));
 }
 
-// Add product to cart
 function addToCart(id) {
   for (let i = 0; i < cart.length; i++) {
     if (cart[i].id === id) {
@@ -79,7 +74,6 @@ function decreaseQuantity(id) {
   }
 }
 
-// Display the cart
 function displayCart() {
   let cartItems = document.getElementById("cartItems");
   cartItems.innerHTML = "";
@@ -116,7 +110,6 @@ for (let i = 0; i < cart.length; i++) {
   document.getElementById("subtotal").textContent = calculateSubtotal().toFixed(2);
 }
 
-// Checkout
 function displayCheckout() {
   let orderItems = document.getElementById("orderItems");
   orderItems.innerHTML = "";
@@ -135,7 +128,6 @@ function displayCheckout() {
   calculateTotal();
 }
 
-// Optional tip
 function calculateTotal() {
   let tip = Number(document.getElementById("tip").value);
   if (tip < 0 || isNaN(tip) || !isFinite(tip)) {
@@ -144,7 +136,6 @@ function calculateTotal() {
     return;
   }
 
-  // Round the tip to cents
   tip = Math.round(tip * 100) / 100;
   let total = calculateSubtotal() + tip;
   document.getElementById("message").textContent = "";
@@ -180,13 +171,15 @@ function placeOrder() {
     subtotal: calculateSubtotal(),
     tip: Math.round(Number(document.getElementById("tip").value) * 100) / 100,
     total: Math.round(total * 100) / 100,
-    paymentMethod: paymentMethod
+    paymentMethod: paymentMethod,
+    date: new Date().toLocaleString()
   };
 
-  // Save order for the receipt in Week 4
   localStorage.setItem("krustyKrabOrder", JSON.stringify(order));
   cart = [];
   saveCart();
   document.getElementById("checkoutForm").style.display = "none";
   document.getElementById("confirmation").textContent = "Thank you! Your order has been placed.";
+
+  window.location.href = "receipt.html";
 }

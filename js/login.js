@@ -1,5 +1,5 @@
 let form = document.getElementById("login-form");
-let usernameInput = document.getElementById("username");
+let usernameInput = document.getElementById("email");
 let passwordInput = document.getElementById("password");
 let showPassword = document.getElementById("show-password")
 
@@ -12,7 +12,7 @@ form.addEventListener("submit", function (event){
         && user.password === passwordInput.value;
     })
     if(match){
-        window.location.href = "welcome.html"
+        window.location.href = "home.html"
     }
     else{
         alert("Login Failed! Check username or password") 
