@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Shopping Cart</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body>
+
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="img/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
+
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="cart.html" class="active">Cart</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <section class="cart-section">
+
+            <h1>Shopping Cart</h1>
+
+            <div class="cart-items" id="cartItems">
+
+            </div>
+
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+
+                <p>Items: <span id="totalItems">0</span></p>
+
+                <p>Subtotal: $<span id="subtotal">0.00</span></p>
+
+                <button id="checkoutButton" onclick="window.location.href='checkout.html'">Checkout</button>
+
+                <a href="menu.html">Continue Shopping</a>
+            </div>
+
+        </section>
+
+        <script src="script.js"></script>
+        <script>
+            displayCart();
+        </script>
+    </body>
+</html>
