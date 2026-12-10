@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Log-In</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body>
+
+        <header class="site-header page-header">
+            <nav class="navbar">
+                <a href="home.html" class="logo">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
+
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+
+                <div class="nav-links">
+                    <a href="home.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="login.html" class="active">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="page-main">
+            <div class="customerLogin auth-page auth-simple">
+                <div class="ad auth-ad">
+                    <div class="greetings">
+                        <h1>Welcome back, shipmate!</h1>
+                        <p>Big cravings. Good company. Your favorites are one login away.</p>
+                    </div>
+                    <img class="burgerPic" src="images/login-burger.png" alt="Krabby Patty">
+                    <p>A Bikini Bottom original.</p>
+                </div>
+
+                <div class="loginBox auth-box">
+                    <div class="welcome auth-welcome">
+                        <p>NICE TO SEA YOU AGAIN</p>
+                        <h1>Welcome back!</h1>
+                    </div>
+
+                    <div class="login-logup">
+                        <form id="login-form">
+                            <h2 class="title">Log-in</h2>
+                            <h3>Please log in to your account.</h3>
+
+                            <div class="input-field">
+                                <label for="email" class="field-label">Email address</label>
+                                <input type="text" id="email" placeholder="you@bikinibottom.com">
+                            </div>
+                            <div class="input-field">
+                                <label for="password" class="field-label">Password</label>
+                                <input type="password" id="password" placeholder="password">
+                            </div>
+                            <label>
+                                <input type="checkbox" id="show-password"> Show Password
+                            </label>
+
+                            <div class="login-actions">
+                                <input type="submit" value="Log-in" class="btn-solid">
+                                <a href="signup.html" class="btn-outline">Create account</a>
+                            </div>
+                        </form>
+
+                        <div class="auth-links">
+                            <a href="home.html">Or continue as a guest</a>
+                            <a href="manager-login.html">Manager? Log in here</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="js/login.js"></script>
+    </body>
+</html>

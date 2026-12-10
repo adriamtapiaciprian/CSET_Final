@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manager Login</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body class="entry-page staff-page">
+
+        <main class="page-main entry-main">
+            <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="entry-logo">
+            <p class="entry-tagline">Staff only · Manager access</p>
+
+            <div class="auth-page auth-simple">
+                <div class="loginBoxManager auth-box">
+                    <div class="welcomeManager auth-welcome">
+                        <p>Ahoy Captain!</p>
+                        <h1>Manager Log-in</h1>
+                    </div>
+
+                    <div class="login-logupManager">
+                        <form id="login-form">
+                            <h2 class="titleManager">Manager Log-in</h2>
+                            <h3>Use your manager email and password.</h3>
+
+                            <div class="input-fieldManager">
+                                <label for="email" class="field-label">Manager email</label>
+                                <input type="text" id="email" placeholder="manager@krustykrab.com">
+                            </div>
+                            <div class="input-fieldManager">
+                                <label for="password" class="field-label">Password</label>
+                                <input type="password" id="password" placeholder="password">
+                            </div>
+                            <label>
+                                <input type="checkbox" id="show-password"> Show Password
+                            </label>
+
+                            <div class="login-actions">
+                                <input type="submit" value="Log-in" class="btn-solid">
+                            </div>
+                        </form>
+
+                        <div class="auth-links">
+                            <a href="index.html">Not a manager? Back to customer login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

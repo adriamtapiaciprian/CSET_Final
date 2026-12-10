@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Krusty Menu</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body>
+
+        <header class="site-header page-header">
+            <nav class="navbar">
+                <a href="home.html" class="logo">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
+
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+
+                <div class="nav-links">
+                    <a href="home.html">Home</a>
+                    <a href="menu.html" class="active">Menu</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="page-main menu-page">
+            <div class="menu-intro">
+                <p id="change" class="page-label">The Gallery is Open</p>
+                <h1>Dive into the menu.</h1>
+                <p class="KK">Nothing but the best at the Krusty Krab</p>
+            </div>
+
+        <h2 id="title-foods">Krabby Patties</h2>
+        <div class="burgers">
+            <div class="burger-BG">
+                <img src="images/krabbyPatty1.jpg" alt="" class="burger-Style">
+                <p>Krabby Patty</p>
+                <p class="KK">The patty to start it all.</p>
+                <div class="buy">
+                    <h3 class="price">$6.99</h3>
+                    <button class="btn" onclick="addFromMenu(1, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="burger-BG">
+                <img src="images/krabbyPatty2.jpg" alt="" class="burger-Style">
+                <p>Double Krabby Patty</p>
+                <p class="KK">Twice the enjoyment</p>
+                <div class="buy">
+                    <h3 class="price">$9.49</h3>
+                    <button class="btn" onclick="addFromMenu(2, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="burger-BG">
+                <img src="images/krabbyPatty3.jpg" alt="" class="burger-Style">
+                <p>Cheesy Krabby Patty</p>
+                <p class="KK">Slightly more cheesy to please</p>
+                <div class="buy">
+                    <h3 class="price">$7.49</h3>
+                    <button class="btn" onclick="addFromMenu(3, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="burger-BG">
+                <img src="images/krabbyPatty4.jpg" alt="" class="burger-Style">
+                <p>Pickle Lover Patty</p>
+                <p class="KK">There's the pickles</p>
+                <div class="buy">
+                    <h3 class="price">$7.49</h3>
+                    <button class="btn" onclick="addFromMenu(4, this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <br>
+
+        <h2>Combos</h2>
+        <div class="combos">
+            <div class="combo-BG">
+                <img class="combo-style" src="images/combo1.jpg" alt="">
+                <p>Krusty Combo</p>
+                <p class="KK">Patty, fries & a cold drink</p>
+                <div class="buy">
+                    <h3 class="price">$11.99</h3>
+                    <button class="btn" onclick="addFromMenu(9, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="combo-BG">
+                <img class="combo-style" src="images/combo1.jpg" alt="">
+                <p>Double Trouble Combo</p>
+                <p class="KK">double the patty, fries & a cold drink</p>
+                <div class="buy">
+                    <h3 class="price">$14.49</h3>
+                    <button class="btn" onclick="addFromMenu(10, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="combo-BG">
+                <img class="combo-style" src="images/combo1.jpg" alt="">
+                <p>First Mate Combo</p>
+                <p class="KK">classic Patty, rings & a drink</p>
+                <div class="buy">
+                    <h3 class="price">$12.49</h3>
+                    <button class="btn" onclick="addFromMenu(11, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="combo-BG">
+                <img class="combo-style" src="images/combo1.jpg" alt="">
+                <p>Little Sailor Combo</p>
+                <p class="KK">Mini Patty, Mini fries & a juice.</p>
+                <div class="buy">
+                    <h3 class="price">$8.99</h3>
+                    <button class="btn" onclick="addFromMenu(12, this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <h2>Sides</h2>
+        <div class="sides">
+            <div class="sides-BG">
+                <img class="sides-style" src="images/side1.jpg" alt="">
+                <p>Kelp Fries</p>
+                <p class="KK">Golden, crispy, lightly sea-salted.</p>
+                <div class="buy">
+                    <h3 class="price">$3.49</h3>
+                    <button class="btn" onclick="addFromMenu(5, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="sides-BG">
+                <img class="sides-style" src="images/side2.jpg" alt="">
+                <p>Coral Bits</p>
+                <p class="KK">Crispy little bites of happiness.</p>
+                <div class="buy">
+                    <h3 class="price">$3.99</h3>
+                    <button class="btn" onclick="addFromMenu(6, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="sides-BG">
+                <img class="sides-style" src="images/side3.jpg" alt="">
+                <p>Seaweed Salad</p>
+                <p class="KK">Fresh greens with sesame dressing.</p>
+                <div class="buy">
+                    <h3 class="price">$5.49</h3>
+                    <button class="btn" onclick="addFromMenu(7, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="sides-BG">
+                <img class="sides-style" src="images/side4.jpg" alt="">
+                <p>Barnacle Rings</p>
+                <p class="KK">Crunchy rings. Tangy coral dip.</p>
+                <div class="buy">
+                    <h3 class="price">$4.49</h3>
+                    <button class="btn" onclick="addFromMenu(8, this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <h2>Drinks</h2>
+        <div class="drinks">
+            <div class="drinks-BG">
+                <img class="drinks-style" src="images/drink1.jpg" alt="">
+                <p>Lagoon Lemonade</p>
+                <p class="KK">Patty, fries & a cold drink</p>
+                <div class="buy">
+                    <h3 class="price">$3.49</h3>
+                    <button class="btn" onclick="addFromMenu(16, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="drinks-BG">
+                <img class="drinks-style" src="images/drink2.jpg" alt="">
+                <p>Jellyfish Juice</p>
+                <p class="KK">Freshly squeezed sunshine</p>
+                <div class="buy">
+                    <h3 class="price">$2.99</h3>
+                    <button class="btn" onclick="addFromMenu(14, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="drinks-BG">
+                <img class="drinks-style" src="images/drink3.jpg" alt="">
+                <p>Kelp Shake</p>
+                <p class="KK">A berry-bright bikini bottom sip.</p>
+                <div class="buy">
+                    <h3 class="price">$4.49</h3>
+                    <button class="btn" onclick="addFromMenu(13, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="drinks-BG">
+                <img class="drinks-style" src="images/drink4.jpg" alt="">
+                <p>Little Sailor Combo</p>
+                <p class="KK">Mini Patty, Mini fries & a juice.</p>
+                <div class="buy">
+                    <h3 class="price">$8.99</h3>
+                    <button class="btn" onclick="addFromMenu(12, this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <h2>Specials</h2>
+        <div class="specials">
+            <div class="specials-BG">
+                <img class="specials-style" src="images/special1.jpg" alt="">
+                <p>Bikini Bottom Bowl</p>
+                <p class="KK">Patty, fries & a cold drink</p>
+                <div class="buy">
+                    <h3 class="price">$7.99</h3>
+                    <button class="btn" onclick="addFromMenu(20, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="specials-BG">
+                <img class="specials-style" src="images/special2.jpg" alt="">
+                <p>Coral Crunch Box</p>
+                <p class="KK">Freshly squeezed sunshine</p>
+                <div class="buy">
+                    <h3 class="price">$6.49</h3>
+                    <button class="btn" onclick="addFromMenu(19, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="specials-BG">
+                <img class="specials-style" src="images/special3.jpg" alt="">
+                <p>Captain's Double</p>
+                <p class="KK">A berry-bright bikini bottom sip.</p>
+                <div class="buy">
+                    <h3 class="price">$10.49</h3>
+                    <button class="btn" onclick="addFromMenu(18, this)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="specials-BG">
+                <img class="specials-style" src="images/special4.jpg" alt="">
+                <p>Loaded Kelp Fries</p>
+                <p class="KK">Mini Patty, Mini fries & a juice.</p>
+                <div class="buy">
+                    <h3 class="price">$5.99</h3>
+                    <button class="btn" onclick="addFromMenu(17, this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        </main>
+
+        <script src="js/data.js"></script>
+        <script src="js/cart.js"></script>
+        <script src="js/menu.js"></script>
+    </body>
+</html>
