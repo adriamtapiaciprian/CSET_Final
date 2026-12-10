@@ -861,6 +861,12 @@ body {
   white-space: nowrap;
 }
 
+.buy .btn:disabled {
+  background: #076978;
+  transform: none;
+  cursor: default;
+}
+
 .receipt {
   max-width: 700px;
   margin: 0 auto;
