@@ -641,6 +641,79 @@ body {
 }
 
 
+/* ---------------------------------------------------------
+   CUSTOMER LOGIN only (index.html, class "customerLogin")
+   Visual hierarchy: 1) title  2) Log-in button
+   3) sign up / guest  4) manager link.
+   Only CSS: the ids and login.js stay the same.
+   --------------------------------------------------------- */
+
+/* 1. One title: the left panel shows only the picture */
+
+.customerLogin .greetings,
+.customerLogin form h2,
+.customerLogin form h3 {
+  display: none;
+}
+
+.customerLogin .auth-ad {
+  justify-content: center;
+}
+
+.customerLogin .auth-welcome h1 {
+  font-size: clamp(40px, 4vw, 56px);
+}
+
+.customerLogin input[type="text"],
+.customerLogin input[type="password"] {
+  padding: 18px;
+}
+
+/* 2. The main action: a big full-width button */
+
+.customerLogin .btn-solid {
+  align-self: stretch;
+  padding: 18px;
+  font-size: 18px;
+  box-shadow: 0 10px 24px rgba(196, 61, 61, 0.3);
+}
+
+/* 3. Links with different importance.
+   "order" changes the position inside the flex column. */
+
+.customerLogin .auth-links {
+  gap: 14px;
+}
+
+.customerLogin .auth-links a {
+  text-align: center;
+}
+
+/* Sign up: dark text */
+.customerLogin .auth-links a:nth-child(2) {
+  order: 1;
+  color: #302b28;
+}
+
+/* Guest: blue outline button */
+.customerLogin .auth-links a:nth-child(1) {
+  order: 2;
+  padding: 14px;
+  border: 2px solid #20a4a9;
+  border-radius: 13px;
+  color: #076978;
+}
+
+/* Manager: small and gray */
+.customerLogin .auth-links a:nth-child(3) {
+  order: 3;
+  margin-top: 10px;
+  color: #77716b;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+
 /* =========================================================
    MANAGER (Adriam): manager login + manager dashboard
    ========================================================= */
