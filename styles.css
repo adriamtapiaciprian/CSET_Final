@@ -281,11 +281,137 @@
     font-family: 'Spongeboy Me Bob', sans-serif;
 }
 
-.DashboardHeader{
-    color: red;
-    padding-top: 30px;
-    font-size: 35px;
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
+.sidetext{
+    margin: 40px;
 }
+
+.captaindeck{
+    color: red;
+    font-size: x-small;
+    padding-bottom: 20px;
+}
+
+.ahoy{
+    font-size: 30px;
+    padding-bottom: 20px;
+}
+
+.keepFavs{
+    font-size: 10px;
+}
+
+.addMenuItem{
+    background-color: red;
+    border-color: red;
+    color: white;
+    border-radius: 6px;
+    padding: 5px;
+    margin-right: 45px;
+    cursor: pointer;
+}
+
+.topRow{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-bar{
+    display: flex;
+    align-items: center;
+    margin-left: 40px;
+    border: 1px black solid;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 300px;
+    background: white;
+    padding: 5px 15px;
+}
+
+.search-bar input{
+    border: none;
+    outline: none;
+    flex: 1;
+    background: transparent;
+}
+
+.search-bar button{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.MenuHeaderManager{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 3px transparent solid;
+    border-radius: 20px;
+    background-color: #ECE6D8;
+    padding: 5px;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-top: 40px;
+}
+
+.colItem{
+    width: 35%;
+}
+
+.colCategory{
+    width: 25%; 
+}
+
+.colPrice{
+    width: 15%; 
+}
+
+.colActions{
+    width: 25%; 
+}
+
+.ActionButtons{
+    display: flex;
+    gap: 10px;
+}
+
+.EditButton{
+    background: transparent;
+    border: transparent;
+    color: green;
+    cursor: pointer;
+}
+
+.DeleteButton{
+    background: transparent;
+    border: transparent;
+    color: red;
+    cursor: pointer;
+}
+
+.row1image{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.row1image img{
+    width: 60px;
+    border-radius: 10px;
+}
+
+.row1image p{
+    padding: 5px;
+}
+
+.row1{
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 40px;
+    margin-right: 40px;
+    border: 3px transparent solid;
+    padding: 5px;
+}
+
