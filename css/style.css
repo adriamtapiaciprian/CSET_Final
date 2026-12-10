@@ -319,9 +319,24 @@ body {
   padding: 60px 6% 190px; /* bottom: room for the wave */
 }
 
+/* HIERARCHY: 1) title  2) button  3) description  4) video.
+   The title is the biggest thing on the screen. */
+
 .ocean-header .hero-content h1 {
-  max-width: 700px;
-  font-size: clamp(40px, 4.5vw, 72px);
+  max-width: 820px;
+  margin-top: 20px;
+  font-size: clamp(44px, 5.5vw, 92px);
+  line-height: 1.05;
+}
+
+/* The button is the action we want, so it is bigger and
+   has a shadow so it "floats" above the video */
+
+.ocean-header .order-btn {
+  margin-top: 40px;
+  padding: 22px 56px;
+  font-size: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .ocean-header .nav-links a,
@@ -354,6 +369,13 @@ body {
   z-index: 0;
 }
 
+/* Calmer video: less color and a little darker, so it is a
+   background and does not steal the eyes from the title */
+
+.ocean-header .hero-media video {
+  filter: saturate(0.55) brightness(0.9);
+}
+
 /* Blue shadow on the left so the white text is easy to read */
 
 .ocean-header .hero-media::after {
@@ -363,16 +385,20 @@ body {
   z-index: 2;
   background: linear-gradient(
     90deg,
-    rgba(7, 105, 120, 0.92) 0%,
-    rgba(7, 105, 120, 0.6) 45%,
-    rgba(7, 105, 120, 0) 75%
+    rgba(7, 105, 120, 0.95) 0%,
+    rgba(7, 105, 120, 0.8) 50%,
+    rgba(7, 105, 120, 0.35) 100%
   );
 }
+
+/* Smaller badge so it does not compete with the button */
 
 .ocean-header .hero-badge {
   left: auto;
   right: 6%;
   bottom: 150px;
+  padding: 14px 18px;
+  font-size: 14px;
 }
 
 /* Bubbles across the whole header (they use the .bubble style) */
