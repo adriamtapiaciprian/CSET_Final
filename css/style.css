@@ -638,6 +638,89 @@ body {
 
 
 /* =========================================================
+   RECEIPT (Christian)
+   A white card like the menu cards, with a table of items.
+   When printing, we hide the navbar and the buttons.
+   ========================================================= */
+
+.receipt {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 30px;
+  padding: 45px;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+}
+
+.receipt h1 {
+  margin: 10px 0 20px;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.receipt p {
+  margin-bottom: 6px;
+}
+
+.receipt-table {
+  width: 100%;
+  margin: 25px 0;
+  border-collapse: collapse;
+}
+
+.receipt-table th,
+.receipt-table td {
+  padding: 10px 6px;
+  text-align: left;
+  border-bottom: 1px solid #eee6d6;
+}
+
+.receipt-table th {
+  color: #77716b;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.receipt-totals {
+  text-align: right;
+}
+
+.receipt-totals h3 {
+  margin-top: 10px;
+  color: #c43d3d;
+  font-size: 26px;
+}
+
+.receipt-buttons {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.receipt-buttons a {
+  color: #302b28;
+  font-weight: 700;
+}
+
+@media print {
+  .site-header,
+  .receipt-buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+
+  .receipt {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+
+/* =========================================================
    RESPONSIVE (tablet and phone)
    ========================================================= */
 

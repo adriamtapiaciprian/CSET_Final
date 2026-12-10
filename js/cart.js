@@ -180,7 +180,8 @@ function placeOrder() {
     subtotal: calculateSubtotal(),
     tip: Math.round(Number(document.getElementById("tip").value) * 100) / 100,
     total: Math.round(total * 100) / 100,
-    paymentMethod: paymentMethod
+    paymentMethod: paymentMethod,
+    date: new Date().toString()
   };
 
   // Save order for the receipt in Week 4
@@ -189,4 +190,7 @@ function placeOrder() {
   saveCart();
   document.getElementById("checkoutForm").style.display = "none";
   document.getElementById("confirmation").textContent = "Thank you! Your order has been placed.";
+
+  // Go to the printable receipt
+  window.location.href = "receipt.html";
 }
