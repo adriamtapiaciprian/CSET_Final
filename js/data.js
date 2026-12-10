@@ -1,5 +1,3 @@
-// Menu data: the ONE list of products for the whole site.
-// Load this file BEFORE cart.js and menu.js.
 let menuItems = [
   {
     available: true,
