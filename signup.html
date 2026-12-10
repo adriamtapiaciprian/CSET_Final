@@ -27,7 +27,7 @@
         </header>
 
         <main class="page-main">
-            <div class="customerSignin auth-page">
+            <div class="customerSignin auth-page auth-simple">
                 <div class="adSignin auth-ad">
                     <div class="greetingsSignin">
                         <h1>Welcome to the crew, sailor!</h1>
@@ -46,22 +46,29 @@
                     <div class="signin-signup">
                         <form id="signin-form">
                             <h2 class="titleSignin">Sign-in</h2>
-                            <h3>Enter your email and password.</h3>
+                            <h3>It only takes a minute.</h3>
 
                             <div class="input-fieldSignin">
-                                <input type="text" id="email" placeholder="email">
+                                <label for="email" class="field-label">Email address</label>
+                                <input type="text" id="email" placeholder="you@bikinibottom.com">
                             </div>
                             <div class="input-fieldSignin">
+                                <label for="password" class="field-label">Password</label>
                                 <input type="password" id="password" placeholder="password">
                             </div>
                             <label>
                                 <input type="checkbox" id="show-password"> Show Password
                             </label>
-                            <input type="submit" value="Sign-in" class="btn-solid">
+
+                            <!-- Main button + second option, same as the login card -->
+                            <div class="login-actions">
+                                <input type="submit" value="Create account" class="btn-solid">
+                                <a href="login.html" class="btn-outline">I already have an account</a>
+                            </div>
                         </form>
 
                         <div class="auth-links">
-                            <a href="index.html">Once you're finished, log in here!</a>
+                            <a href="home.html">Or continue as a guest</a>
                         </div>
                     </div>
                 </div>

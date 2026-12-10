@@ -642,7 +642,7 @@ body {
 
 
 /* ---------------------------------------------------------
-   CUSTOMER LOGIN only (index.html, class "customerLogin")
+   LOGIN AND SIGNUP CARD (index, login, signup: class "auth-simple")
    Simple and clean: one small white card in the center,
    no picture, lots of white space.
    Hierarchy: 1) title  2) Log-in button  3) Create account
@@ -652,7 +652,7 @@ body {
 
 /* One column, centered, not too wide (easier to read) */
 
-.customerLogin {
+.auth-simple {
   grid-template-columns: 1fr;
   max-width: 460px;
   margin: 20px auto 0;
@@ -660,11 +660,11 @@ body {
 
 /* No picture panel: simple is better here */
 
-.customerLogin .auth-ad {
+.auth-simple .auth-ad {
   display: none;
 }
 
-.customerLogin .auth-box {
+.auth-simple .auth-box {
   padding: 48px 44px;
   border-radius: 24px;
   border-top: 6px solid #20a4a9; /* one small ocean detail */
@@ -672,21 +672,21 @@ body {
 
 /* Title: dark and not too big */
 
-.customerLogin .auth-welcome p {
+.auth-simple .auth-welcome p {
   display: none;
 }
 
-.customerLogin .auth-welcome h1 {
+.auth-simple .auth-welcome h1 {
   margin: 0;
   font-size: 34px;
   letter-spacing: -1px;
 }
 
-.customerLogin form h2 {
+.auth-simple form h2 {
   display: none;
 }
 
-.customerLogin form h3 {
+.auth-simple form h3 {
   margin: 4px 0 18px;
   color: #77716b;
   font-size: 16px;
@@ -695,7 +695,7 @@ body {
 
 /* Small label above each input */
 
-.customerLogin .field-label {
+.auth-simple .field-label {
   display: block;
   margin-bottom: 6px;
   color: #302b28;
@@ -705,8 +705,8 @@ body {
 
 /* White inputs with a thin border */
 
-.customerLogin input[type="text"],
-.customerLogin input[type="password"] {
+.auth-simple input[type="text"],
+.auth-simple input[type="password"] {
   background: white;
   border: 1.5px solid #e4ded0;
   border-radius: 10px;
@@ -715,15 +715,15 @@ body {
 
 /* Buttons: one under the other, full width */
 
-.customerLogin .login-actions {
+.auth-simple .login-actions {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-top: 10px;
 }
 
-.customerLogin .login-actions .btn-solid,
-.customerLogin .btn-outline {
+.auth-simple .login-actions .btn-solid,
+.auth-simple .btn-outline {
   margin: 0;
   padding: 15px;
   border-radius: 10px;
@@ -731,12 +731,12 @@ body {
   text-align: center;
 }
 
-.customerLogin .login-actions .btn-solid {
+.auth-simple .login-actions .btn-solid {
   align-self: stretch;
   border: 1.5px solid #c43d3d; /* same height as the outline button */
 }
 
-.customerLogin .btn-outline {
+.auth-simple .btn-outline {
   border: 1.5px solid #e4ded0;
   color: #302b28;
   font-weight: 700;
@@ -744,13 +744,13 @@ body {
   transition: border-color 0.3s;
 }
 
-.customerLogin .btn-outline:hover {
+.auth-simple .btn-outline:hover {
   border-color: #302b28;
 }
 
 /* Guest and manager: small gray links at the bottom */
 
-.customerLogin .auth-links {
+.auth-simple .auth-links {
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid #eee6d6;
@@ -758,14 +758,14 @@ body {
   justify-content: space-between;
 }
 
-.customerLogin .auth-links a {
+.auth-simple .auth-links a {
   color: #77716b;
   font-size: 14px;
   font-weight: 600;
 }
 
 @media (max-width: 500px) {
-  .customerLogin .auth-box {
+  .auth-simple .auth-box {
     padding: 36px 24px;
   }
 }
@@ -788,7 +788,7 @@ body {
   margin-bottom: 28px;
 }
 
-.entry-main .customerLogin {
+.entry-main .auth-simple {
   width: 100%;
   margin-top: 0;
 }
