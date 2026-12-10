@@ -37,7 +37,7 @@ body {
 }
 
 .logo span {
-  color: #c73d3d;
+  color: #c43d3d;
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -1px;
@@ -90,7 +90,7 @@ body {
 /* LEFT CONTENT */
 
 .hero-label {
-  color: #bd3737;
+  color: #c43d3d;
   font-size: 14px;
   font-weight: 800;
 }
@@ -305,7 +305,7 @@ body {
 /* Small red label above titles (same look as .hero-label) */
 
 .page-label {
-  color: #bd3737;
+  color: #c43d3d;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -413,7 +413,7 @@ body {
 }
 
 .auth-box .auth-welcome p {
-  color: #bd3737;
+  color: #c43d3d;
   font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
@@ -543,6 +543,7 @@ body {
 
 .menu-page h2 {
   margin: 60px 0 25px;
+  color: #076978;
   font-size: 32px;
   font-weight: 900;
 }
@@ -568,6 +569,7 @@ body {
 .specials-BG {
   background: white;
   border-radius: 24px;
+  border-top: 5px solid #20a4a9; /* ocean blue line on top */
   padding: 18px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 
@@ -630,9 +632,14 @@ body {
   gap: 10px;
 }
 
+/* Yellow label for prices (same look as the hero badge) */
+
 .price {
-  color: #c43d3d;
-  font-size: 22px;
+  background: #f0ca56;
+  color: #29231c;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 20px;
   font-weight: 900;
 }
 
@@ -648,12 +655,14 @@ body {
   margin: 0 auto;
   background: white;
   border-radius: 30px;
+  border-top: 8px solid #20a4a9;
   padding: 45px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 }
 
 .receipt h1 {
   margin: 10px 0 20px;
+  color: #076978;
   font-size: 40px;
   font-weight: 900;
 }
@@ -685,9 +694,15 @@ body {
   text-align: right;
 }
 
+/* Total in a yellow label, like the menu prices */
+
 .receipt-totals h3 {
+  display: inline-block;
   margin-top: 10px;
-  color: #c43d3d;
+  background: #f0ca56;
+  color: #29231c;
+  padding: 8px 16px;
+  border-radius: 12px;
   font-size: 26px;
 }
 
