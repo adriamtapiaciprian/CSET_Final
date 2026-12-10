@@ -1,28 +1,38 @@
+<!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Krusty Menu</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
+    </head>
+    <body>
 
-<head>
-    <link rel="stylesheet" href="css/menu.css">
-    <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krusty Menu</title>
-</head>
+        <header class="site-header page-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
 
-<body>
-    <h3 id="Krusty">Krusty Krab</h3>
-    <p class="KK">Bikini Bottom</p>
-    <div class="navBar">
-        <p>Home</p>
-        <a href="menu.html">
-            <p style="color: red; text-decoration: underline;">Menu</p>
-        </a>
-        <p>Cart</p>
-        <p>Login</p>
-    </div>
-    <br>
-    <p id="change" style="color: red;">The Gallery is Open</p>
-    <h1>Dive into the menu.</h2>
-        <p class="KK">Nothing but the best at the Krusty Krab</p>
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="menu.html" class="active">Menu</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="page-main menu-page">
+            <div class="menu-intro">
+                <p id="change" class="page-label">The Gallery is Open</p>
+                <h1>Dive into the menu.</h1>
+                <p class="KK">Nothing but the best at the Krusty Krab</p>
+            </div>
+
         <h2 id="title-foods">Krabby Patties</h2>
         <div class="burgers">
             <div class="burger-BG">
@@ -238,10 +248,10 @@
                 </div>
             </div>
         </div>
-    </div>
-</body>
-<script src="js/data.js"></script>
-    <script src="js/cart.js"></script>
-    <script src="js/menu.js"></script>
+        </main>
 
+        <script src="js/data.js"></script>
+        <script src="js/cart.js"></script>
+        <script src="js/menu.js"></script>
+    </body>
 </html>
