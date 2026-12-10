@@ -840,6 +840,37 @@ body {
 .entry-bubble-3 { left: 78%; width: 36px; height: 36px; animation-delay: -6s; }
 .entry-bubble-4 { left: 90%; width: 20px; height: 20px; animation-delay: -2s; }
 
+/* Manager login (staff-page): same layout as the entry screen,
+   but a deep, dark ocean and no bubbles, so it feels serious */
+
+.staff-page {
+  background:
+    radial-gradient(circle at 50% 0%, #0f5561 0%, transparent 55%),
+    linear-gradient(180deg, #0a3d46 0%, #05232a 100%);
+}
+
+.staff-page .entry-tagline {
+  padding: 6px 14px;
+  border: 1.5px solid #f0ca56;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Dark button instead of red: an "employee" action, not a shopping one */
+
+.staff-page .auth-simple .login-actions .btn-solid {
+  border-color: #302b28;
+  background: #302b28;
+}
+
+.staff-page .auth-simple .login-actions .btn-solid:hover {
+  background: #000;
+}
+
+.staff-page .auth-simple .auth-links {
+  justify-content: center;
+}
+
 
 /* =========================================================
    MANAGER (Adriam): manager login + manager dashboard
