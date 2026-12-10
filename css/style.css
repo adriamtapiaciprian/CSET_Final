@@ -281,3 +281,400 @@ body {
 
 
 
+
+
+/* =========================================================
+   SHARED: header on every page that is NOT the homepage
+   The homepage header is full screen (min-height: 100vh).
+   On other pages we only want the navbar, so we add the
+   class "page-header" to make the header as tall as its content.
+   ========================================================= */
+
+.page-header {
+  min-height: auto;
+}
+
+/* Main content area for inner pages */
+
+.page-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 6% 80px;
+}
+
+/* Small red label above titles (same look as .hero-label) */
+
+.page-label {
+  color: #bd3737;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Red button for forms and "Add to Cart" (same look as .order-btn) */
+
+.btn-solid,
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+
+  background: #c43d3d;
+  color: white;
+  border: none;
+  border-radius: 13px;
+
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-solid:hover,
+.btn:hover {
+  background: #a92c2c;
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   LOGIN & SIGNUP (Adriam)
+   Two columns: a picture panel on the left (same blue
+   gradient as the homepage video) and the form on the right.
+   ========================================================= */
+
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+/* Left: picture panel */
+
+.auth-ad {
+  border-radius: 48px;
+  padding: 45px;
+  color: white;
+
+  background: linear-gradient(145deg, #7edcda, #20a4a9, #076978);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.auth-ad h1 {
+  font-size: clamp(32px, 3.5vw, 56px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.auth-ad p {
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.auth-ad img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+/* Yellow note under the picture (same look as .hero-badge) */
+
+.auth-ad > p:last-child {
+  align-self: flex-start;
+  background: #f0ca56;
+  color: #29231c;
+  padding: 14px 20px;
+  border-radius: 15px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Right: form box */
+
+.auth-box {
+  background: white;
+  border-radius: 30px;
+  padding: 45px;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-box .auth-welcome p {
+  color: #bd3737;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.auth-box .auth-welcome h1 {
+  margin-top: 12px;
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.auth-box form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-box h2 {
+  font-size: 22px;
+}
+
+.auth-box h3 {
+  color: #77716b;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.auth-box input[type="text"],
+.auth-box input[type="password"] {
+  width: 100%;
+  padding: 15px 18px;
+
+  border: 2px solid #e4ded0;
+  border-radius: 13px;
+  background: #f8f5e9;
+
+  font-size: 16px;
+  color: #302b28;
+}
+
+.auth-box input[type="text"]:focus,
+.auth-box input[type="password"]:focus {
+  outline: none;
+  border-color: #20a4a9;
+}
+
+.auth-box label {
+  color: #77716b;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.auth-box .btn-solid {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+/* Links under the form */
+
+.auth-links {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-links a {
+  color: #c43d3d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   MANAGER (Adriam): manager login + manager dashboard
+   ========================================================= */
+
+/* Manager login has only the form box, centered */
+
+.auth-box-single {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Dashboard title area (looks like the homepage hero text) */
+
+.manager-hero h1 {
+  margin-top: 25px;
+  font-size: clamp(40px, 5vw, 80px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.manager-hero p:last-child {
+  margin-top: 20px;
+  color: #77716b;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
+
+/* =========================================================
+   MENU (Orlando)
+   One section per category. Each category is a grid of
+   white cards with picture, name, description, price and
+   the red "Add to Cart" button.
+   ========================================================= */
+
+.menu-intro h1 {
+  margin-top: 20px;
+  font-size: clamp(40px, 5vw, 80px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.menu-intro .KK {
+  margin-top: 15px;
+  color: #77716b;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
+.menu-page h2 {
+  margin: 60px 0 25px;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+/* The grid: as many 260px cards per row as fit the screen */
+
+.burgers,
+.combos,
+.sides,
+.drinks,
+.specials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* One card */
+
+.burger-BG,
+.combo-BG,
+.sides-BG,
+.drinks-BG,
+.specials-BG {
+  background: white;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transition: transform 0.3s;
+}
+
+.burger-BG:hover,
+.combo-BG:hover,
+.sides-BG:hover,
+.drinks-BG:hover,
+.specials-BG:hover {
+  transform: translateY(-5px);
+}
+
+/* Card picture */
+
+.burger-Style,
+.combo-style,
+.sides-style,
+.drinks-style,
+.specials-style {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+
+/* Product name = the first <p> in the card */
+
+.burger-BG > p:first-of-type,
+.combo-BG > p:first-of-type,
+.sides-BG > p:first-of-type,
+.drinks-BG > p:first-of-type,
+.specials-BG > p:first-of-type {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Product description */
+
+.menu-page .KK {
+  color: #77716b;
+  font-size: 15px;
+}
+
+/* Price + button row, pushed to the bottom of the card */
+
+.buy {
+  margin-top: auto;
+  padding-top: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price {
+  color: #c43d3d;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   RESPONSIVE (tablet and phone)
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 25px 5%;
+  }
+
+  .nav-links {
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-ad,
+  .auth-box {
+    padding: 30px;
+    border-radius: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+  .logo-img {
+    width: 150px;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .auth-box .btn-solid {
+    align-self: stretch;
+  }
+}
