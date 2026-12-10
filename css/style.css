@@ -280,6 +280,86 @@ body {
 }
 
 
+/* =========================================================
+   OCEAN HERO (homepage only)
+   The whole header looks like the bottom of the sea:
+   blue gradient, white text, bubbles and a wave at the end.
+   We use the class "ocean-header" so cart and checkout
+   (which also use .site-header) do not change.
+   ========================================================= */
+
+.ocean-header {
+  position: relative;
+  overflow: hidden; /* bubbles do not go outside the header */
+  background: linear-gradient(180deg, #076978 0%, #20a4a9 100%);
+  color: white;
+}
+
+/* Navbar and hero sit above the bubbles and the wave */
+
+.ocean-header .navbar,
+.ocean-header .hero {
+  position: relative;
+  z-index: 2;
+}
+
+.ocean-header .hero {
+  padding-bottom: 150px; /* room for the wave */
+}
+
+.ocean-header .nav-links a,
+.ocean-header .opening-hours {
+  color: white;
+}
+
+.ocean-header .nav-links a:hover,
+.ocean-header .nav-links a.active,
+.ocean-header .hero-label {
+  color: #f0ca56;
+}
+
+.ocean-header .hero-description,
+.ocean-header .hero-note {
+  color: #e6fbfb;
+}
+
+.ocean-header .hero-content h1 {
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Video box with a white frame so it stands out from the blue */
+
+.ocean-header .hero-media {
+  border: 6px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Bubbles across the whole header (they use the .bubble style) */
+
+.ocean-bubble {
+  z-index: 1;
+  animation-duration: 10s;
+}
+
+.ocean-bubble-1 { left: 5%; animation-delay: 0s; }
+.ocean-bubble-2 { left: 25%; width: 16px; height: 16px; animation-delay: -2s; }
+.ocean-bubble-3 { left: 45%; width: 36px; height: 36px; animation-delay: -6s; }
+.ocean-bubble-4 { left: 60%; width: 20px; height: 20px; animation-delay: -4s; }
+.ocean-bubble-5 { left: 92%; animation-delay: -8s; }
+
+/* Wave: same color as the page background */
+
+.ocean-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 1;
+  fill: #f8f5e9;
+}
+
+
 
 
 
@@ -643,6 +723,13 @@ body {
   font-weight: 900;
 }
 
+/* Smaller button inside the card so "Add to Cart" stays on one line */
+
+.buy .btn {
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
 
 /* =========================================================
    RECEIPT (Christian)
@@ -754,6 +841,15 @@ body {
 
   .auth-page {
     grid-template-columns: 1fr;
+  }
+
+  /* Hero: text on top, video below */
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    height: 360px;
   }
 
   .auth-ad,
