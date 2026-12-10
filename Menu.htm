@@ -16,7 +16,7 @@
         <a href="Menu.htm">
             <p style="color: red; text-decoration: underline;">Menu</p>
         </a>
-        <p>Cart</p>
+        <a href="Cart.html">Cart</a>
         <p>Login</p>
     </div>
     <br>
@@ -31,7 +31,7 @@
                 <p class="KK">The patty to start it all.</p>
                 <div class="buy">
                     <h3 class="price">$6.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Krabby Patty" data-Price="$6.99">Add to Cart</button>
                 </div>
             </div>
 
@@ -41,7 +41,7 @@
                 <p class="KK">Twice the enjoyment</p>
                 <div class="buy">
                     <h3 class="price">$9.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Double Krabby Patty" data-price="$9.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -51,7 +51,7 @@
                 <p class="KK">Slightly more cheesy to please</p>
                 <div class="buy">
                     <h3 class="price">$7.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Cheesy Krabby Patty" data-price="$7.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -61,7 +61,7 @@
                 <p class="KK">There's the pickles</p>
                 <div class="buy">
                     <h3 class="price">$7.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Pickle Lover Patty" data-price="$7.49">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -75,7 +75,7 @@
                 <p class="KK">Patty, fries & a cold drink</p>
                 <div class="buy">
                     <h3 class="price">$11.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Krabby Combo" data-price="$11.99">Add to Cart</button>
                 </div>
             </div>
 
@@ -85,7 +85,7 @@
                 <p class="KK">double the patty, fries & a cold drink</p>
                 <div class="buy">
                     <h3 class="price">$14.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Double Trouble Combo" data-price="$14.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -95,7 +95,7 @@
                 <p class="KK">classic Patty, rings & a drink</p>
                 <div class="buy">
                     <h3 class="price">$12.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="First Mate Combo" data-price="$12.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
                 <p class="KK">Mini Patty, Mini fries & a juice.</p>
                 <div class="buy">
                     <h3 class="price">$8.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Little Sailor Combo" data-price="$8.99">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -118,7 +118,7 @@
                 <p class="KK">Golden, crispy, lightly sea-salted.</p>
                 <div class="buy">
                     <h3 class="price">$3.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Kelp Fries" data-price="$3.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -128,7 +128,7 @@
                 <p class="KK">Crispy little bites of happiness.</p>
                 <div class="buy">
                     <h3 class="price">$3.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Coral Bits" data-price="$3.99">Add to Cart</button>
                 </div>
             </div>
 
@@ -138,7 +138,7 @@
                 <p class="KK">Fresh greens with sesame dressing.</p>
                 <div class="buy">
                     <h3 class="price">$5.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Seaweed Salad" data-price="$5.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -148,7 +148,7 @@
                 <p class="KK">Crunchy rings. Tangy coral dip.</p>
                 <div class="buy">
                     <h3 class="price">$4.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Barnacle Rings" data-price="$4.49">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -161,7 +161,7 @@
                 <p class="KK">Patty, fries & a cold drink</p>
                 <div class="buy">
                     <h3 class="price">$3.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Lagoon Lemonade" data-price="$3.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -171,7 +171,7 @@
                 <p class="KK">Freshly squeezed sunshine</p>
                 <div class="buy">
                     <h3 class="price">$2.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Jellyfish Juice" data-price="$2.99">Add to Cart</button>
                 </div>
             </div>
 
@@ -181,17 +181,17 @@
                 <p class="KK">A berry-bright bikini bottom sip.</p>
                 <div class="buy">
                     <h3 class="price">$4.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Kelp Shake" data-price="$4.49">Add to Cart</button>
                 </div>
             </div>
 
             <div class="drinks-BG">
                 <img class="drinks-style" src="Images/drink4.jpg" alt="">
-                <p>Little Sailor Combo</p>
-                <p class="KK">Mini Patty, Mini fries & a juice.</p>
+                <p>Ocean Fizz</p>
+                <p class="KK">Blue Bubbles with a citrus kick.</p>
                 <div class="buy">
-                    <h3 class="price">$8.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <h3 class="price">$2.99</h3>
+                    <button class="btn" onclick="addCart(this)" data-name="Ocean Fizz" data-price="$2.99">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -204,7 +204,7 @@
                 <p class="KK">Patty, fries & a cold drink</p>
                 <div class="buy">
                     <h3 class="price">$7.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Bikini Bottom Bowl" data-price="$7.99">Add to Cart</button>
                 </div>
             </div>
 
@@ -214,7 +214,7 @@
                 <p class="KK">Freshly squeezed sunshine</p>
                 <div class="buy">
                     <h3 class="price">$6.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Coral Cruch Box" data-price="$6.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -224,7 +224,7 @@
                 <p class="KK">A berry-bright bikini bottom sip.</p>
                 <div class="buy">
                     <h3 class="price">$10.49</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Captian's Double" data-price="$10.49">Add to Cart</button>
                 </div>
             </div>
 
@@ -234,11 +234,24 @@
                 <p class="KK">Mini Patty, Mini fries & a juice.</p>
                 <div class="buy">
                     <h3 class="price">$5.99</h3>
-                    <button class="btn">Add to Cart</button>
+                    <button class="btn" onclick="addCart(this)" data-name="Loaded Kelp Fries" data-price="$5.99">Add to Cart</button>
                 </div>
             </div>
         </div>
     </div>
+
+    <footer>
+        <div class="text" id="text1">
+            <p>Krusty Krab</p>
+            <p>831 Bottom Feeder Lane, Bikini Bottom</p>
+            <p>Menu • Help • Manager login</p>
+        </div>
+        <div class="text">
+            <p>Good food, Great tides</p>
+            <p>Fresh off the grill. Every single day.</p>
+            <p>© 2026 • A Student Project</p>
+        </div>
+    </footer>
 </body>
 <script src="code.js"></script>
 
