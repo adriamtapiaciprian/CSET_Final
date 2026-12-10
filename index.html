@@ -46,24 +46,30 @@
                     <div class="login-logup">
                         <form id="login-form">
                             <h2 class="title">Log-in</h2>
-                            <h3>Enter your email and password.</h3>
+                            <h3>Please log in to your account.</h3>
 
                             <div class="input-field">
-                                <input type="text" id="email" placeholder="email">
+                                <label for="email" class="field-label">Email address</label>
+                                <input type="text" id="email" placeholder="you@bikinibottom.com">
                             </div>
                             <div class="input-field">
+                                <label for="password" class="field-label">Password</label>
                                 <input type="password" id="password" placeholder="password">
                             </div>
                             <label>
                                 <input type="checkbox" id="show-password"> Show Password
                             </label>
-                            <input type="submit" value="Log-in" class="btn-solid">
+
+                            <!-- Main button + second option side by side -->
+                            <div class="login-actions">
+                                <input type="submit" value="Log-in" class="btn-solid">
+                                <a href="signup.html" class="btn-outline">Create account</a>
+                            </div>
                         </form>
 
                         <div class="auth-links">
                             <a href="home.html">Or continue as a guest</a>
-                            <a href="signup.html">Don't have an account? Sign in here!</a>
-                            <a href="manager-login.html">If you're a manager, log in here!</a>
+                            <a href="manager-login.html">Manager? Log in here</a>
                         </div>
                     </div>
                 </div>

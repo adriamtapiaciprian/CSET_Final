@@ -643,74 +643,131 @@ body {
 
 /* ---------------------------------------------------------
    CUSTOMER LOGIN only (index.html, class "customerLogin")
-   Visual hierarchy: 1) title  2) Log-in button
-   3) sign up / guest  4) manager link.
-   Only CSS: the ids and login.js stay the same.
+   Simple and clean: one small white card in the center,
+   no picture, lots of white space.
+   Hierarchy: 1) title  2) Log-in button  3) Create account
+   4) guest and manager links.
+   The ids and login.js stay the same.
    --------------------------------------------------------- */
 
-/* 1. One title: the left panel shows only the picture */
+/* One column, centered, not too wide (easier to read) */
 
-.customerLogin .greetings,
-.customerLogin form h2,
-.customerLogin form h3 {
+.customerLogin {
+  grid-template-columns: 1fr;
+  max-width: 460px;
+  margin: 20px auto 0;
+}
+
+/* No picture panel: simple is better here */
+
+.customerLogin .auth-ad {
   display: none;
 }
 
-.customerLogin .auth-ad {
-  justify-content: center;
+.customerLogin .auth-box {
+  padding: 48px 44px;
+  border-radius: 24px;
+  border-top: 6px solid #20a4a9; /* one small ocean detail */
+}
+
+/* Title: dark and not too big */
+
+.customerLogin .auth-welcome p {
+  display: none;
 }
 
 .customerLogin .auth-welcome h1 {
-  font-size: clamp(40px, 4vw, 56px);
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -1px;
 }
+
+.customerLogin form h2 {
+  display: none;
+}
+
+.customerLogin form h3 {
+  margin: 4px 0 18px;
+  color: #77716b;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Small label above each input */
+
+.customerLogin .field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #302b28;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* White inputs with a thin border */
 
 .customerLogin input[type="text"],
 .customerLogin input[type="password"] {
-  padding: 18px;
+  background: white;
+  border: 1.5px solid #e4ded0;
+  border-radius: 10px;
+  padding: 14px 16px;
 }
 
-/* 2. The main action: a big full-width button */
+/* Buttons: one under the other, full width */
 
-.customerLogin .btn-solid {
-  align-self: stretch;
-  padding: 18px;
-  font-size: 18px;
-  box-shadow: 0 10px 24px rgba(196, 61, 61, 0.3);
+.customerLogin .login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
 }
 
-/* 3. Links with different importance.
-   "order" changes the position inside the flex column. */
-
-.customerLogin .auth-links {
-  gap: 14px;
-}
-
-.customerLogin .auth-links a {
+.customerLogin .login-actions .btn-solid,
+.customerLogin .btn-outline {
+  margin: 0;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
   text-align: center;
 }
 
-/* Sign up: dark text */
-.customerLogin .auth-links a:nth-child(2) {
-  order: 1;
+.customerLogin .login-actions .btn-solid {
+  align-self: stretch;
+  border: 1.5px solid #c43d3d; /* same height as the outline button */
+}
+
+.customerLogin .btn-outline {
+  border: 1.5px solid #e4ded0;
   color: #302b28;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.3s;
 }
 
-/* Guest: blue outline button */
-.customerLogin .auth-links a:nth-child(1) {
-  order: 2;
-  padding: 14px;
-  border: 2px solid #20a4a9;
-  border-radius: 13px;
-  color: #076978;
+.customerLogin .btn-outline:hover {
+  border-color: #302b28;
 }
 
-/* Manager: small and gray */
-.customerLogin .auth-links a:nth-child(3) {
-  order: 3;
-  margin-top: 10px;
+/* Guest and manager: small gray links at the bottom */
+
+.customerLogin .auth-links {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #eee6d6;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.customerLogin .auth-links a {
   color: #77716b;
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 500px) {
+  .customerLogin .auth-box {
+    padding: 36px 24px;
+  }
 }
 
 
