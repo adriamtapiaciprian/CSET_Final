@@ -8,63 +8,68 @@
         <link href="https://fonts.cdnfonts.com/css/spongeboy-me-bob" rel="stylesheet">
     </head>
     <body>
-            
-        <header class="site-header">
-        <nav class="navbar">
-            <a href="index.html" class="logo">
-            <img
-                src="images/logo_krustykrab.png"
-                alt="Krusty Krab Logo"
-                class="logo-img">
-            </a>
 
-            <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
+        <header class="site-header page-header">
+            <nav class="navbar">
+                <a href="home.html" class="logo">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
+                </a>
 
-            <div class="nav-links">
-            <a href="index.html" class="active">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="cart.html">Cart · 4</a>
-            <a href="login.html">Login</a>
-            </div>
-        </nav>
-        <section class="hero">
+                <p class="opening-hours">OPEN DAILY · 10AM–10PM</p>
 
-                    
-            <div class="hero-content">
-                <p class="hero-label">STRAIGHT FROM BIKINI BOTTOM</p>
-
-                <h1>The Krusty Krab<br>Home of the Legendary Krabby Patty!</h1>
-
-                <p class="hero-description">Freshly flipped, perfectly stacked, and made with a secret formula that Plankton still can't figure out.</p>
-
-                <a href="menu.html" class="order-btn">Order a Krabby Patty →</a>
-
-                <p class="hero-note">Serving Bikini Bottom since Mr. Krabs smelled his first dollar.</p>
-            </div>
-
-            <div class="hero-media">
-                <div class="video">🍔</div>
-
-                <video autoplay muted loop playsinline><source src="images/reef-burger-hero-christmas.webm" type="video/webm"></video>
-
-                <div class="bubble bubble-1"></div>
-                <div class="bubble bubble-2"></div>
-                <div class="bubble bubble-3"></div>
-
-                <div class="hero-badge">
-                    Fresh Patties. No Plankton Allowed.
+                <div class="nav-links">
+                    <a href="home.html">Home</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="index.html" class="active">Login</a>
                 </div>
-            </div>
-        </section>
+            </nav>
         </header>
 
-        <section class="favorite-section">
-            
-        </section>
+        <main class="page-main">
+            <div class="customerLogin auth-page">
+                <div class="ad auth-ad">
+                    <div class="greetings">
+                        <h1>Welcome back, shipmate!</h1>
+                        <p>Big cravings. Good company. Your favorites are one login away.</p>
+                    </div>
+                    <img class="burgerPic" src="images/login-burger.png" alt="Krabby Patty">
+                    <p>A Bikini Bottom original.</p>
+                </div>
 
+                <div class="loginBox auth-box">
+                    <div class="welcome auth-welcome">
+                        <p>NICE TO SEA YOU AGAIN</p>
+                        <h1>Welcome back!</h1>
+                    </div>
 
+                    <div class="login-logup">
+                        <form id="login-form">
+                            <h2 class="title">Log-in</h2>
+                            <h3>Enter your email and password.</h3>
 
-        <script src="js/data.js"></script>
-        <script src="js/cart.js"></script>
+                            <div class="input-field">
+                                <input type="text" id="email" placeholder="email">
+                            </div>
+                            <div class="input-field">
+                                <input type="password" id="password" placeholder="password">
+                            </div>
+                            <label>
+                                <input type="checkbox" id="show-password"> Show Password
+                            </label>
+                            <input type="submit" value="Log-in" class="btn-solid">
+                        </form>
+
+                        <div class="auth-links">
+                            <a href="home.html">Or continue as a guest</a>
+                            <a href="signup.html">Don't have an account? Sign in here!</a>
+                            <a href="manager-login.html">If you're a manager, log in here!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="js/login.js"></script>
     </body>
 </html>
