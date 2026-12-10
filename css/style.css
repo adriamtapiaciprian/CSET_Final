@@ -771,6 +771,29 @@ body {
 }
 
 
+/* Entry screen (index.html): no navbar, the card in the
+   middle of the screen with the logo on top */
+
+.entry-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.entry-logo {
+  width: 230px;
+  margin-bottom: 28px;
+}
+
+.entry-main .customerLogin {
+  width: 100%;
+  margin-top: 0;
+}
+
+
 /* =========================================================
    MANAGER (Adriam): manager login + manager dashboard
    ========================================================= */
