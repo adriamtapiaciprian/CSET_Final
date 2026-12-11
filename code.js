@@ -25,3 +25,5 @@ savedCart.forEach(function (item) {
     li.textContent = `${item.name} - ${item.price}`
     cartList.appendChild(li)
 })
+
+        // <ul id="cart-list"></ul>
