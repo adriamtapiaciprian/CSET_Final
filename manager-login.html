@@ -21,7 +21,7 @@
                     </div>
 
                     <div class="login-logupManager">
-                        <form id="login-form">
+                        <form id="login-form" onsubmit="managerLogin(event)">
                             <h2 class="titleManager">Manager Log-in</h2>
                             <h3>Use your manager email and password.</h3>
 
@@ -34,7 +34,7 @@
                                 <input type="password" id="password" placeholder="password">
                             </div>
                             <label>
-                                <input type="checkbox" id="show-password"> Show Password
+                                <input type="checkbox" id="show-password" onchange="togglePassword()"> Show Password
                             </label>
 
                             <div class="login-actions">

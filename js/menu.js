@@ -1,29 +1,29 @@
-function showMenu() {
-  let categories = ["Burgers", "Combos", "Sides", "Drinks", "Specials"];
+let categories = ["Burgers", "Combos", "Sides", "Drinks", "Specials"];
 
+function showMenu() {
   for (let c = 0; c < categories.length; c++) {
-    let section = document.getElementById(categories[c]);
-    section.innerHTML = "";
+    let sectionList = document.getElementById(categories[c]);
+    sectionList.innerHTML = "";
 
     for (let i = 0; i < menuItems.length; i++) {
       if (menuItems[i].category === categories[c]) {
-        section.innerHTML += makeMenuCard(menuItems[i]);
+        sectionList.innerHTML += makeMenuCard(menuItems[i]);
       }
     }
 
-    if (section.innerHTML === "") {
-      section.innerHTML = "<p class=\"KK\">Nothing here right now. Check back soon!</p>";
+    if (sectionList.innerHTML === "") {
+      sectionList.innerHTML = "<p class=\"KK\">Nothing here right now. Check back soon!</p>";
     }
   }
 }
 
 function makeMenuCard(item) {
   let image = item.image;
+  let button = `<button class="btn" onclick="addFromMenu(${item.id}, this)">Add to Cart</button>`;
+
   if (image === undefined || image === "") {
     image = "images/logo_krustykrab.png";
   }
-
-  let button = `<button class="btn" onclick="addFromMenu(${item.id}, this)">Add to Cart</button>`;
   if (item.available === false) {
     button = `<button class="btn" disabled>Sold Out</button>`;
   }

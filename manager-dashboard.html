@@ -22,7 +22,7 @@
                     <a href="menu.html">Menu</a>
                     <a href="cart.html">Cart</a>
                     <a href="manager-dashboard.html" class="active">Dashboard</a>
-                    <a href="#" id="logoutLink">Log out</a>
+                    <a href="#" id="logoutLink" onclick="logout(event)">Log out</a>
                 </div>
             </nav>
         </header>
@@ -35,7 +35,7 @@
             </div>
 
             <div class="dashboard">
-                <form id="itemForm" class="dashboard-form">
+                <form id="itemForm" class="dashboard-form" onsubmit="saveItem(event)">
                     <h2 id="formTitle">Add a New Item</h2>
 
                     <label for="itemName">Name</label>
@@ -68,16 +68,17 @@
 
                     <div class="dashboard-buttons">
                         <button type="submit" class="btn" id="saveButton">Add Item</button>
-                        <button type="button" class="btn btn-gray" id="cancelButton">Cancel</button>
+                        <button type="button" class="btn btn-gray" id="cancelButton" onclick="cancelEdit()">Cancel</button>
                     </div>
                 </form>
 
                 <div class="dashboard-list">
                     <h2>Menu Items (<span id="itemCount">0</span>)</h2>
+                    <input type="text" id="itemSearch" class="search-bar" placeholder="Search Item" oninput="showItems()">
                     <table class="dashboard-table">
                         <thead>
                             <tr>
-                                <th>Name</th>
+                                <th>Menu Item</th>
                                 <th>Category</th>
                                 <th>Price</th>
                                 <th>Status</th>
@@ -86,7 +87,7 @@
                         </thead>
                         <tbody id="itemTable"></tbody>
                     </table>
-                    <button type="button" class="btn btn-gray" id="resetButton">Reset to Original Menu</button>
+                    <button type="button" class="btn btn-gray" id="resetButton" onclick="resetMenu()">Reset to Original Menu</button>
                 </div>
             </div>
         </main>

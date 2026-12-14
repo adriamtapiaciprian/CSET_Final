@@ -37,6 +37,7 @@ textarea {
   text-decoration: none;
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 }
 
 .logo span {
@@ -63,6 +64,8 @@ textarea {
   display: flex;
   align-items: center;
   gap: 65px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .nav-links a {
@@ -960,6 +963,7 @@ textarea {
 
 @media (max-width: 900px) {
   .navbar {
+    flex-direction: column;
     flex-wrap: wrap;
     justify-content: center;
     padding: 25px 5%;
@@ -1237,10 +1241,6 @@ textarea {
   background: #c43d3d;
 }
 
-.orlando-menu {
-  background: antiquewhite;
-}
-
 .orlando-menu h1,
 .orlando-menu h2,
 .orlando-menu .page-label,
@@ -1328,4 +1328,224 @@ textarea {
   .floating-cart {
     display: none;
   }
+}
+
+.search-bar {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+.item-thumb {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 10px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+@media (max-width: 500px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .floating-cart {
+    right: 15px;
+    bottom: 15px;
+    padding: 10px 16px;
+  }
+
+  .dashboard-list {
+    padding: 15px;
+  }
+}
+
+.cart-section,
+.checkout-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 6% 80px;
+}
+
+.cart-section h1,
+.checkout-section h1 {
+  color: #076978;
+  font-size: clamp(36px, 4vw, 60px);
+  margin-bottom: 30px;
+}
+
+.cart-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.cart-section h1 {
+  grid-column: 1 / -1;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cartItem,
+.cart-summary,
+.customer-information,
+.payment-information,
+.tip-section,
+.order-summary {
+  background: white;
+  border-radius: 24px;
+  border-top: 5px solid #20a4a9;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+}
+
+.cartItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+.cartItem h3 {
+  flex: 1 1 100%;
+  font-size: 22px;
+}
+
+.cartItem span {
+  font-size: 20px;
+  min-width: 25px;
+  text-align: center;
+}
+
+.cartItem button,
+.cart-summary button,
+.order-summary button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #c43d3d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cartItem button:hover,
+.cart-summary button:hover,
+.order-summary button:hover {
+  background: #a92c2c;
+}
+
+.cart-summary button:disabled,
+.order-summary button:disabled {
+  background: lightgray;
+  color: #77716b;
+  cursor: default;
+}
+
+.cart-summary,
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-summary h2,
+.checkout-section h2 {
+  color: #076978;
+  margin-bottom: 10px;
+}
+
+.cart-summary a,
+.order-summary a {
+  color: #c43d3d;
+  text-align: center;
+}
+
+.checkout-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+.checkout-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.checkout-form input,
+.checkout-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#message {
+  margin-top: 10px;
+  color: #c43d3d;
+}
+
+@media (max-width: 900px) {
+  .cart-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.order-type-section,
+.promo-section {
+  background: white;
+  border-radius: 24px;
+  border-top: 5px solid #20a4a9;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+}
+
+.checkout-form .radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: normal;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.checkout-form .radio-label input {
+  width: auto;
+}
+
+.address-box {
+  display: none;
+  margin-top: 15px;
+}
+
+.promo-btn {
+  margin-top: 10px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #20a4a9;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.promo-btn:hover {
+  background: #076978;
+}
+
+#promoMessage {
+  margin-top: 10px;
+  color: #076978;
 }

@@ -9,7 +9,7 @@
     </head>
     <body>
 
-        <header class="site-header">
+        <header class="site-header page-header">
             <nav class="navbar">
                 <a href="home.html" class="logo">
                     <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
@@ -51,6 +51,32 @@
                     </select>
                 </div>
 
+                <div class="order-type-section">
+                    <h2>Pickup or Delivery</h2>
+
+                    <label class="radio-label">
+                        <input type="radio" name="orderType" id="pickup" value="Pickup" checked onchange="toggleDelivery()"> Pickup (free)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="orderType" id="delivery" value="Delivery" onchange="toggleDelivery()"> Delivery (+$3.99)
+                    </label>
+
+                    <div id="addressBox" class="address-box">
+                        <label for="address">Delivery Address</label>
+                        <input type="text" id="address" placeholder="124 Conch Street, Bikini Bottom">
+                    </div>
+                </div>
+
+                <div class="promo-section">
+                    <h2>Promo Code</h2>
+
+                    <label for="promoCode">Have a code?</label>
+                    <input type="text" id="promoCode" placeholder="KRABBY10">
+                    <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+
+                    <p id="promoMessage"></p>
+                </div>
+
                 <div class="tip-section">
                     <h2>Optional Tip</h2>
 
@@ -68,6 +94,10 @@
                     </div>
 
                     <p>Subtotal: $<span id="subtotal">0.00</span></p>
+
+                    <p>Discount: -$<span id="discountTotal">0.00</span></p>
+
+                    <p>Delivery Fee: $<span id="deliveryTotal">0.00</span></p>
 
                     <p>Tip: $<span id="tipTotal">0.00</span></p>
 

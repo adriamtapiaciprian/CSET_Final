@@ -1,18 +1,20 @@
+let favoritesList = document.getElementById("favorites");
+
+let favoriteIds = [1, 9, 17, 13];
+
 function showFavorites() {
-  let favoriteIds = [1, 9, 17, 13];
-  let favorites = document.getElementById("favorites");
-  favorites.innerHTML = "";
+  favoritesList.innerHTML = "";
 
   for (let f = 0; f < favoriteIds.length; f++) {
     for (let i = 0; i < menuItems.length; i++) {
       if (menuItems[i].id === favoriteIds[f]) {
-        favorites.innerHTML += makeMenuCard(menuItems[i]);
+        favoritesList.innerHTML += makeMenuCard(menuItems[i]);
       }
     }
   }
 
-  if (favorites.innerHTML === "") {
-    favorites.innerHTML = "<p class=\"section-text\">Check out the full menu to see what's cooking!</p>";
+  if (favoritesList.innerHTML === "") {
+    favoritesList.innerHTML = "<p class=\"section-text\">Check out the full menu to see what's cooking!</p>";
   }
 }
 
