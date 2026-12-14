@@ -7,19 +7,23 @@
 body {
   background: #f8f5e9;
   color: #302b28;
-  font-family: Arial, sans-serif;
+  font-family: 'Spongeboy Me Bob', sans-serif;
 }
 
 .site-header {
   width: 100%;
   min-height: 100vh;
+  flex-wrap: wrap;
+  /* justify-content: space-between;
+  align-items: center;
+  display: flex; */
 }
 
 .navbar {
   max-width: 1600px;
   margin: 0 auto;
   padding: 35px 6%;
-
+  /* flex-wrap: wrap; */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,6 +33,8 @@ body {
 .logo {
   text-decoration: none;
   display: flex;
+  flex-direction: column;
+  max-width: 100%;
   flex-direction: column;
 }
 
@@ -46,6 +52,11 @@ body {
   margin-top: 3px;
 }
 
+.logo-img{
+  height: 60px;
+  width: auto;
+}
+
 .opening-hours {
   color: #77716b;
   font-size: 12px;
@@ -55,6 +66,8 @@ body {
   display: flex;
   align-items: center;
   gap: 65px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .nav-links a {
@@ -68,6 +81,12 @@ body {
 .nav-links a:hover,
 .nav-links a.active {
   color: #c43d3d;
+}
+
+@media (max-width: 2000px) {
+  .navbar {
+    flex-direction: column;
+  }
 }
 
 .hero {
