@@ -1,7 +1,27 @@
 let form = document.getElementById("login-form");
-let usernameInput = document.getElementById("email");
+let usernameInput = document.getElementById("username");
 let passwordInput = document.getElementById("password");
 let showPassword = document.getElementById("show-password");
+
+localStorage.removeItem("currentUser");
+
+function saveDemoUser() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let found = false;
+
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].username.toLowerCase() === "bob") {
+            found = true;
+        }
+    }
+
+    if (found === false) {
+        users.push({ username: "bob", email: "bob@email.com", password: "12345" });
+        localStorage.setItem("users", JSON.stringify(users));
+    }
+}
+
+saveDemoUser();
 
 form.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -10,18 +30,21 @@ form.addEventListener("submit", function(event) {
     let password = passwordInput.value.trim();
 
     if (username === "" || password === "") {
-        alert("Please enter your username and password.");
+        alert("Please enter your username or email and password.");
         return;
     }
 
-    let match = false;
+    let match = null;
     for (let i = 0; i < users.length; i++) {
-        if (users[i].username === username && users[i].password === password) {
-            match = true;
+        let sameUsername = users[i].username.toLowerCase() === username.toLowerCase();
+        let sameEmail = users[i].email === username.toLowerCase();
+        if ((sameUsername === true || sameEmail === true) && users[i].password === password) {
+            match = users[i];
         }
     }
 
-    if (match === true) {
+    if (match !== null) {
+        localStorage.setItem("currentUser", match.username);
         window.location.href = "menu.html";
     }
     else {

@@ -9,7 +9,11 @@
     </head>
     <body>
 
-        <header class="site-header page-header">
+        <header class="site-header page-header ocean-header inner-header">
+            <div class="bubble ocean-bubble ocean-bubble-1"></div>
+            <div class="bubble ocean-bubble ocean-bubble-3"></div>
+            <div class="bubble ocean-bubble ocean-bubble-5"></div>
+
             <nav class="navbar">
                 <a href="home.html" class="logo">
                     <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
@@ -20,74 +24,117 @@
                 <div class="nav-links">
                     <a href="home.html">Home</a>
                     <a href="menu.html">Menu</a>
-                    <a href="cart.html" id="cartCount">Cart</a>
-                    <a href="login.html">Login</a>
+                    <a href="cart.html" id="cartCount" class="active">Cart</a>
+                    <span id="userName" class="user-name" hidden></span>
+                    <a href="login.html" id="loginLink">Login</a>
                 </div>
             </nav>
+
+            <div class="page-banner">
+                <p class="hero-label">ALMOST TIME TO EAT</p>
+                <h1>Checkout</h1>
+                <p>Your Krabby Patty is waiting on the grill. Just a few more steps!</p>
+            </div>
+
+            <svg class="ocean-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,60 C240,120 480,0 720,50 C960,100 1200,20 1440,60 L1440,120 L0,120 Z"></path>
+            </svg>
         </header>
 
         <section class="checkout-section">
 
-            <h1>Checkout</h1>
+            <div class="guest-notice" id="guestNotice" hidden>
+                <p>You are ordering as a guest. <a href="signup.html">Create an account</a> to use promo codes and have your name filled in for you!</p>
+            </div>
 
             <div class="checkout-form" id="checkoutForm">
 
-                <div class="customer-information">
-                    <h2>Customer Information</h2>
+                <div class="checkout-steps">
 
-                    <label for="customerName">Full Name</label>
-                    <input type="text" id="customerName" placeholder="Enter your name">
-                </div>
+                    <div class="customer-information">
+                        <h2><span class="checkout-number">1</span> Customer Information</h2>
 
-                <div class="payment-information">
-                    <h2>Payment Method</h2>
-
-                    <label for="paymentMethod">Select Payment</label>
-
-                    <select id="paymentMethod">
-                        <option value="">Select Payment</option>
-                        <option value="Cash">Cash</option>
-                        <option value="Card">Card (Simulated)</option>
-                    </select>
-                </div>
-
-                <div class="order-type-section">
-                    <h2>Pickup or Delivery</h2>
-
-                    <label class="radio-label">
-                        <input type="radio" name="orderType" id="pickup" value="Pickup" checked onchange="toggleDelivery()"> Pickup (free)
-                    </label>
-                    <label class="radio-label">
-                        <input type="radio" name="orderType" id="delivery" value="Delivery" onchange="toggleDelivery()"> Delivery (+$3.99)
-                    </label>
-
-                    <div id="addressBox" class="address-box">
-                        <label for="address">Delivery Address</label>
-                        <input type="text" id="address" placeholder="124 Conch Street, Bikini Bottom">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName" placeholder="Enter your name">
                     </div>
+
+                    <div class="order-type-section">
+                        <h2><span class="checkout-number">2</span> Pickup or Delivery</h2>
+
+                        <div class="order-options">
+                            <label class="radio-label">
+                                <input type="radio" name="orderType" id="pickup" value="Pickup" checked onchange="toggleDelivery()"> Pickup (no fee)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="orderType" id="delivery" value="Delivery" onchange="toggleDelivery()"> Delivery (+$3.99)
+                            </label>
+                        </div>
+
+                        <div id="addressBox" class="address-box">
+                            <label for="address">Delivery Address</label>
+                            <input type="text" id="address" placeholder="124 Conch Street, Bikini Bottom">
+                        </div>
+                    </div>
+
+                    <div class="payment-information">
+                        <h2><span class="checkout-number">3</span> Payment Method</h2>
+
+                        <label for="paymentMethod">Select Payment</label>
+
+                        <select id="paymentMethod" onchange="toggleCard()">
+                            <option value="">Select Payment</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Card">Card (Simulated)</option>
+                        </select>
+
+                        <div id="cardBox" class="card-box" hidden>
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" placeholder="SpongeBob SquarePants">
+
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456">
+
+                            <div class="card-row">
+                                <div>
+                                    <label for="cardExpiry">Expiration</label>
+                                    <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY">
+                                </div>
+                                <div>
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="text" id="cardCvv" maxlength="3" placeholder="123">
+                                </div>
+                            </div>
+
+                            <p class="card-note">This is a simulated payment for a school project. Do not use a real card.</p>
+                        </div>
+                    </div>
+
+                    <div class="promo-section">
+                        <h2><span class="checkout-number">4</span> Promo Code</h2>
+
+                        <label for="promoCode">Have a code?</label>
+                        <div class="promo-row">
+                            <input type="text" id="promoCode" placeholder="KRABBY10">
+                            <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+                        </div>
+
+                        <p id="promoMessage"></p>
+                    </div>
+
+                    <div class="tip-section">
+                        <h2><span class="checkout-number">5</span> Optional Tip</h2>
+
+                        <label for="tip">Tip Amount</label>
+                        <input type="number" id="tip" min="0" step="0.01" value="0" oninput="calculateTotal()">
+
+                        <p id="message"></p>
+                    </div>
+
                 </div>
 
-                <div class="promo-section">
-                    <h2>Promo Code</h2>
-
-                    <label for="promoCode">Have a code?</label>
-                    <input type="text" id="promoCode" placeholder="KRABBY10">
-                    <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
-
-                    <p id="promoMessage"></p>
-                </div>
-
-                <div class="tip-section">
-                    <h2>Optional Tip</h2>
-
-                    <label for="tip">Tip Amount</label>
-                    <input type="number" id="tip" min="0" step="0.01" value="0" oninput="calculateTotal()">
-
-                    <p id="message"></p>
-                </div>
-
-                <div class="order-summary">
-                    <h2>Order Summary</h2>
+                <div class="order-summary ticket">
+                    <img src="images/logo_krustykrab.png" alt="Krusty Krab" class="ticket-logo">
+                    <h2>Your Order</h2>
 
                     <div id="orderItems">
 

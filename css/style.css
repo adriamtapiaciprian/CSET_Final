@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Krusty Font';
+  src: url('https://fonts.cdnfonts.com/s/17918/Spongeboy%20Me%20Bob.woff') format('woff');
+  ascent-override: 92%;
+  descent-override: 12%;
+  line-gap-override: 0%;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,7 +15,7 @@
 body {
   background: #f8f5e9;
   color: #302b28;
-  font-family: 'Spongeboy Me Bob', sans-serif;
+  font-family: 'Krusty Font', 'Spongeboy Me Bob', sans-serif;
 }
 
 input,
@@ -409,7 +417,7 @@ textarea {
   border: none;
   border-radius: 13px;
 
-  font-family: 'Spongeboy Me Bob', sans-serif;
+  font-family: 'Krusty Font', 'Spongeboy Me Bob', sans-serif;
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;
@@ -576,7 +584,7 @@ textarea {
 .auth-simple .auth-box {
   padding: 48px 44px;
   border-radius: 24px;
-  border-top: 6px solid #20a4a9;}
+  border-top: 6px solid #c43d3d;}
 
 .auth-simple .auth-welcome p {
   display: none;
@@ -805,7 +813,7 @@ textarea {
 .specials-BG {
   background: white;
   border-radius: 24px;
-  border-top: 5px solid #20a4a9;  padding: 18px;
+  border-top: 5px solid #c43d3d;  padding: 18px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 
   display: flex;
@@ -884,7 +892,7 @@ textarea {
   margin: 0 auto;
   background: white;
   border-radius: 30px;
-  border-top: 8px solid #20a4a9;
+  border: 3px dashed #f0ca56;
   padding: 45px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 }
@@ -1017,7 +1025,6 @@ textarea {
 }
 
 .favorite-section,
-.steps-section,
 .about-section {
   max-width: 1600px;
   margin: 0 auto;
@@ -1025,7 +1032,6 @@ textarea {
 }
 
 .favorite-section h2,
-.steps-section h2,
 .about-section h2 {
   margin-top: 15px;
   color: #076978;
@@ -1049,46 +1055,6 @@ textarea {
 .favorites .KK {
   color: #77716b;
   font-size: 15px;
-}
-
-.steps-section {
-  background: #e6f4f1;
-  border-radius: 30px;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 30px;
-  margin-top: 35px;
-}
-
-.step {
-  background: white;
-  border-radius: 24px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
-}
-
-.step-number {
-  display: inline-block;
-  width: 45px;
-  height: 45px;
-  line-height: 45px;
-  text-align: center;
-  background: #f0ca56;
-  border-radius: 50%;
-  font-size: 22px;
-  font-weight: 900;
-}
-
-.step h3 {
-  margin: 15px 0 10px;
-  font-size: 22px;
-}
-
-.step p {
-  color: #77716b;
 }
 
 .about-section {
@@ -1170,7 +1136,7 @@ textarea {
 .dashboard-list {
   background: white;
   border-radius: 24px;
-  border-top: 5px solid #20a4a9;
+  border-top: 5px solid #c43d3d;
   padding: 30px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 }
@@ -1247,7 +1213,7 @@ textarea {
 .orlando-menu .burger-BG > p:first-of-type,
 .orlando-menu .price,
 .orlando-menu .buy .btn {
-  font-family: 'Spongeboy Me Bob', sans-serif;
+  font-family: 'Krusty Font', 'Spongeboy Me Bob', sans-serif;
   font-weight: normal;
   letter-spacing: 0;
 }
@@ -1284,6 +1250,37 @@ textarea {
 .orlando-menu .buy .btn:disabled {
   background: lightgray;
   color: black;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 42px;
+  height: 42px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-family: 'Krusty Font', 'Spongeboy Me Bob', sans-serif;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.qty-btn:hover {
+  background: #c40000;
+  transform: scale(1.1);
+}
+
+.qty-number {
+  font-family: 'Krusty Font', 'Spongeboy Me Bob', sans-serif;
+  font-size: 22px;
+  min-width: 20px;
+  text-align: center;
 }
 
 .floating-cart {
@@ -1403,7 +1400,7 @@ textarea {
 .order-summary {
   background: white;
   border-radius: 24px;
-  border-top: 5px solid #20a4a9;
+  border-top: 5px solid #c43d3d;
   padding: 25px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 }
@@ -1416,7 +1413,6 @@ textarea {
 }
 
 .cartItem h3 {
-  flex: 1 1 100%;
   font-size: 22px;
 }
 
@@ -1426,7 +1422,7 @@ textarea {
   text-align: center;
 }
 
-.cartItem button,
+.cartItem .remove-btn,
 .cart-summary button,
 .order-summary button {
   padding: 8px 16px;
@@ -1438,7 +1434,7 @@ textarea {
   cursor: pointer;
 }
 
-.cartItem button:hover,
+.cartItem .remove-btn:hover,
 .cart-summary button:hover,
 .order-summary button:hover {
   background: #a92c2c;
@@ -1507,7 +1503,7 @@ textarea {
 .promo-section {
   background: white;
   border-radius: 24px;
-  border-top: 5px solid #20a4a9;
+  border-top: 5px solid #c43d3d;
   padding: 25px;
   box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
 }
@@ -1548,4 +1544,416 @@ textarea {
 #promoMessage {
   margin-top: 10px;
   color: #076978;
+}
+
+.inner-header {
+  padding-bottom: 110px;
+}
+
+.page-banner {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 6% 20px;
+}
+
+.page-banner h1 {
+  margin: 10px 0;
+  color: white;
+  font-size: clamp(44px, 5vw, 76px);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.page-banner p {
+  color: #e6fbfb;
+  font-size: 18px;
+}
+
+.page-banner .hero-label {
+  color: #f0ca56;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.checkout-section {
+  padding-top: 10px;
+}
+
+.checkout-section .checkout-form {
+  grid-template-columns: 1.6fr 1fr;
+  gap: 30px;
+}
+
+.checkout-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.checkout-steps .customer-information,
+.checkout-steps .order-type-section,
+.checkout-steps .payment-information,
+.checkout-steps .promo-section,
+.checkout-steps .tip-section {
+  border-top: 6px solid #c43d3d;
+  border-radius: 20px;
+}
+
+.checkout-steps h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c43d3d;
+  font-size: 24px;
+}
+
+.checkout-number {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  background: #f0ca56;
+  color: #302b28;
+  border-radius: 50%;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.checkout-form input:focus,
+.checkout-form select:focus {
+  outline: none;
+  border-color: #20a4a9;
+  box-shadow: 0 0 0 3px rgba(32, 164, 169, 0.2);
+}
+
+.order-options {
+  display: flex;
+  gap: 10px;
+}
+
+.checkout-form .order-options .radio-label {
+  flex: 1;
+  margin-bottom: 0;
+  padding: 12px;
+  border: 2px solid #e4ded0;
+  border-radius: 14px;
+  transition: 0.2s;
+}
+
+.checkout-form .order-options .radio-label:hover {
+  border-color: #f0ca56;
+}
+
+.checkout-form .order-options .radio-label:has(input:checked) {
+  border-color: #c43d3d;
+  background: #fff4ef;
+}
+
+.promo-row {
+  display: flex;
+  gap: 10px;
+}
+
+.promo-row .promo-btn {
+  margin-top: 0;
+  padding: 0 22px;
+  background: #c43d3d;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.promo-row .promo-btn:hover {
+  background: #a92c2c;
+}
+
+.ticket {
+  position: sticky;
+  top: 20px;
+  border-top: none;
+  border: 3px dashed #f0ca56;
+  border-radius: 20px;
+  padding: 30px 25px;
+}
+
+.ticket-logo {
+  width: 170px;
+  margin: 0 auto;
+}
+
+.ticket h2 {
+  text-align: center;
+  color: #c43d3d;
+  font-size: 28px;
+  margin-bottom: 0;
+}
+
+.checkout-section #orderItems p {
+  padding: 10px 0;
+  border-bottom: 2px dotted #e4ded0;
+}
+
+.ticket > p {
+  color: #77716b;
+}
+
+.checkout-steps .tip-section {
+  grid-column: 1 / -1;
+}
+
+.ticket h3 {
+  padding-top: 15px;
+  border-top: 3px dashed #e4ded0;
+  color: #c43d3d;
+  font-size: 30px;
+  text-align: center;
+}
+
+.ticket button {
+  padding: 16px;
+  font-size: 22px;
+  border-radius: 15px;
+  transition: 0.2s;
+}
+
+.ticket button:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+  .checkout-section .checkout-form {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-options {
+    flex-direction: column;
+  }
+
+  .inner-header {
+    padding-bottom: 80px;
+  }
+}
+
+.guest-notice {
+  margin-bottom: 25px;
+  padding: 18px 25px;
+  background: #fff8dc;
+  border: 2px solid #f0ca56;
+  border-radius: 16px;
+  font-size: 17px;
+}
+
+.guest-notice a {
+  color: #c43d3d;
+  font-weight: 700;
+}
+
+.user-name {
+  color: #c43d3d;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ocean-header .user-name {
+  color: #f0ca56;
+}
+
+.ticket {
+  background: white;
+  box-shadow: 0 10px 30px rgba(48, 43, 40, 0.08);
+}
+
+.ticket-logo {
+  display: block;
+}
+
+.cart-section {
+  padding-top: 10px;
+}
+
+.cartItem {
+  flex-wrap: nowrap;
+  gap: 20px;
+  transition: 0.2s;
+}
+
+.cartItem:hover,
+.checkout-steps > div:hover {
+  transform: translateY(-4px);
+}
+
+.checkout-steps > div {
+  transition: 0.2s;
+}
+
+.cart-thumb {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-info p {
+  margin-top: 5px;
+  color: #77716b;
+}
+
+.cartItem .price {
+  min-width: 100px;
+  text-align: center;
+}
+
+.cartItem .remove-btn {
+  background: none;
+  color: #c43d3d;
+  text-decoration: underline;
+  padding: 8px;
+}
+
+.cartItem .remove-btn:hover {
+  background: none;
+  color: #a92c2c;
+}
+
+.empty-cart {
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  font-size: 20px;
+}
+
+.empty-cart a {
+  color: #c43d3d;
+}
+
+.receipt .ticket-logo {
+  width: 170px;
+  margin: 0 auto 10px;
+}
+
+.order-number {
+  text-align: center;
+  color: #c43d3d;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.receipt h1 {
+  text-align: center;
+  color: #c43d3d;
+}
+
+.receipt-totals h3 {
+  color: #c43d3d;
+}
+
+.nav-links a {
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-links a.active {
+  border-bottom-color: currentColor;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e3f5ec;
+  color: #1f7a4d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-badge.sold-out {
+  background: #f8e1e1;
+  color: #c43d3d;
+}
+
+.orlando-menu .menu-page {
+  padding-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .cartItem {
+    flex-wrap: wrap;
+  }
+
+  .cart-info {
+    flex: 1 1 150px;
+  }
+
+  .cartItem .price {
+    min-width: 0;
+  }
+}
+
+.wide-banner {
+  max-width: 1600px;
+}
+
+.card-box {
+  margin-top: 15px;
+}
+
+.card-box label {
+  margin-top: 12px;
+}
+
+.card-row {
+  display: flex;
+  gap: 12px;
+}
+
+.card-row div {
+  flex: 1;
+}
+
+.card-note {
+  margin-top: 12px;
+  color: #77716b;
+  font-size: 14px;
+}
+
+.cart-thumb {
+  width: 80px;
+  height: 80px;
+}
+
+.cart-info .remove-btn {
+  margin-top: 4px;
+  padding: 0;
+  font-size: 15px;
+}
+
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-cell .item-thumb {
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.item-actions {
+  white-space: nowrap;
+}
+
+.checkout-steps {
+  align-items: start;
 }

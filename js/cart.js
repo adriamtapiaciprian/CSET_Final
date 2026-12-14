@@ -10,6 +10,11 @@ let checkoutForm = document.getElementById("checkoutForm");
 let confirmationText = document.getElementById("confirmation");
 let customerNameInput = document.getElementById("customerName");
 let paymentMethodSelect = document.getElementById("paymentMethod");
+let cardBox = document.getElementById("cardBox");
+let cardNameInput = document.getElementById("cardName");
+let cardNumberInput = document.getElementById("cardNumber");
+let cardExpiryInput = document.getElementById("cardExpiry");
+let cardCvvInput = document.getElementById("cardCvv");
 let deliveryRadio = document.getElementById("delivery");
 let addressBox = document.getElementById("addressBox");
 let addressInput = document.getElementById("address");
@@ -21,6 +26,9 @@ let discountText = document.getElementById("discountTotal");
 let deliveryText = document.getElementById("deliveryTotal");
 let tipText = document.getElementById("tipTotal");
 let finalTotalText = document.getElementById("finalTotal");
+let guestNoticeBox = document.getElementById("guestNotice");
+let userNameText = document.getElementById("userName");
+let loginLink = document.getElementById("loginLink");
 
 let cart = [];
 let promoCodes = [
@@ -33,6 +41,7 @@ let discountPercent = 0;
 let usedPromoCode = "";
 let deliveryFee = 3.99;
 let savedCart = localStorage.getItem("krustyKrabCart");
+let currentUser = localStorage.getItem("currentUser");
 
 if (savedCart !== null) {
   cart = JSON.parse(savedCart);
@@ -118,6 +127,15 @@ function calculateTotalItem() {
   return totalItem;
 }
 
+function getItemImage(id) {
+  for (let i = 0; i < menuItems.length; i++) {
+    if (menuItems[i].id === id) {
+      return menuItems[i].image;
+    }
+  }
+  return "images/logo_krustykrab.png";
+}
+
 function displayCart() {
   cartItemsList.innerHTML = "";
 
@@ -130,20 +148,23 @@ function displayCart() {
 
     cartItemsList.innerHTML += `
       <div class="cartItem">
-        <h3>${name}</h3>
-        <p>Price: $${price.toFixed(2)}</p>
-
-        <button onclick="decreaseQuantity(${id}); displayCart()">-</button>
-        <span>${quantity}</span>
-        <button onclick="addToCart(${id}); displayCart()">+</button>
-
-        <p>Total: $${itemTotal.toFixed(2)}</p>
-        <button onclick="removeFromCart(${id}); displayCart()">Remove</button>
+        <img src="${getItemImage(id)}" alt="${name}" class="cart-thumb">
+        <div class="cart-info">
+          <h3>${name}</h3>
+          <p>$${price.toFixed(2)} each</p>
+          <button class="remove-btn" onclick="removeFromCart(${id}); displayCart()">Remove</button>
+        </div>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="decreaseQuantity(${id}); displayCart()">-</button>
+          <span class="qty-number">${quantity}</span>
+          <button class="qty-btn" onclick="addToCart(${id}); displayCart()">+</button>
+        </div>
+        <h3 class="price">$${itemTotal.toFixed(2)}</h3>
       </div>`;
   }
 
   if (cart.length === 0) {
-    cartItemsList.innerHTML = "<p>Your cart is empty.</p>";
+    cartItemsList.innerHTML = "<p class=\"empty-cart\">Your cart is empty. <a href=\"menu.html\">Go to the menu</a></p>";
     checkoutButton.disabled = true;
   }
   else {
@@ -167,6 +188,14 @@ function displayCheckout() {
     placeOrderButton.disabled = true;
   }
 
+  if (currentUser === null) {
+    guestNoticeBox.hidden = false;
+  }
+  else {
+    guestNoticeBox.hidden = true;
+    customerNameInput.value = currentUser;
+  }
+
   subtotalText.textContent = calculateSubtotal().toFixed(2);
   calculateTotal();
 }
@@ -176,6 +205,12 @@ function applyPromo() {
 
   discountPercent = 0;
   usedPromoCode = "";
+
+  if (currentUser === null) {
+    promoMessageText.textContent = "Promo codes are only for members. Create an account to use them!";
+    calculateTotal();
+    return;
+  }
 
   if (code === "") {
     promoMessageText.textContent = "Please enter a promo code.";
@@ -245,13 +280,80 @@ function toggleDelivery() {
     paymentMethodSelect.value = "Card";
   }
 
+  toggleCard();
+
   calculateTotal();
+}
+
+function toggleCard() {
+  if (paymentMethodSelect.value === "Card") {
+    cardBox.hidden = false;
+  }
+  else {
+    cardBox.hidden = true;
+  }
+}
+
+function onlyNumbers(text) {
+  let numbers = "0123456789";
+
+  if (text === "") {
+    return false;
+  }
+
+  for (let i = 0; i < text.length; i++) {
+    if (numbers.includes(text[i]) === false) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function checkCard() {
+  let cardName = cardNameInput.value.trim();
+  let cardNumber = cardNumberInput.value.replaceAll(" ", "");
+  let expiry = cardExpiryInput.value.trim();
+  let cvv = cardCvvInput.value.trim();
+  let today = new Date();
+  let thisMonth = today.getMonth() + 1;
+  let thisYear = today.getFullYear();
+
+  if (cardName === "") {
+    alert("Please enter the name on the card.");
+    return false;
+  }
+  else if (cardNumber.length !== 16 || onlyNumbers(cardNumber) === false) {
+    alert("Card number must be 16 digits.");
+    return false;
+  }
+  else if (expiry.length !== 5 || expiry[2] !== "/" || onlyNumbers(expiry.slice(0, 2)) === false || onlyNumbers(expiry.slice(3)) === false) {
+    alert("Please enter the expiration date as MM/YY.");
+    return false;
+  }
+
+  let month = Number(expiry.slice(0, 2));
+  let year = Number(expiry.slice(3)) + 2000;
+
+  if (month < 1 || month > 12) {
+    alert("Please enter a valid month.");
+    return false;
+  }
+  else if (year < thisYear || (year === thisYear && month < thisMonth)) {
+    alert("This card is expired.");
+    return false;
+  }
+  else if (cvv.length !== 3 || onlyNumbers(cvv) === false) {
+    alert("CVV must be 3 digits.");
+    return false;
+  }
+
+  return true;
 }
 
 function calculateTotal() {
   let tip = Number(tipInput.value);
 
-  if (tip < 0 || isNaN(tip) === true || isFinite(tip) === false) {
+  if (tip < 0 || isNaN(tip) === true) {
     messageText.textContent = "Please enter a valid tip.";
     finalTotalText.textContent = "--";
     return;
@@ -297,6 +399,9 @@ function placeOrder() {
     alert("Delivery orders can only be paid with card.");
     return;
   }
+  else if (paymentMethod === "Card" && checkCard() === false) {
+    return;
+  }
   else if (total === undefined) {
     return;
   }
@@ -306,6 +411,7 @@ function placeOrder() {
   }
 
   let order = {
+    orderNumber: Math.floor(Math.random() * 9000) + 1000,
     customerName: customerName,
     items: cart,
     subtotal: calculateSubtotal(),
@@ -317,6 +423,7 @@ function placeOrder() {
     deliveryFee: getDeliveryFee(),
     total: Math.round(total * 100) / 100,
     paymentMethod: paymentMethod,
+    cardLast4: cardNumberInput.value.replaceAll(" ", "").slice(-4),
     date: new Date().toLocaleString()
   };
 
@@ -329,4 +436,13 @@ function placeOrder() {
   window.location.href = "receipt.html";
 }
 
+function showUser() {
+  if (currentUser !== null) {
+    userNameText.textContent = "Hi, " + currentUser;
+    userNameText.hidden = false;
+    loginLink.textContent = "Log out";
+  }
+}
+
 showCartCount();
+showUser();

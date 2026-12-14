@@ -1,4 +1,5 @@
 let receiptBox = document.getElementById("receipt");
+let receiptNumberText = document.getElementById("receiptNumber");
 let receiptNameText = document.getElementById("receiptName");
 let receiptDateText = document.getElementById("receiptDate");
 let receiptTypeText = document.getElementById("receiptType");
@@ -12,9 +13,12 @@ let receiptDiscountText = document.getElementById("receiptDiscount");
 let receiptDeliveryText = document.getElementById("receiptDelivery");
 let receiptTipText = document.getElementById("receiptTip");
 let receiptTotalText = document.getElementById("receiptTotal");
+let userNameText = document.getElementById("userName");
+let loginLink = document.getElementById("loginLink");
 
 let order = null;
 let savedOrder = localStorage.getItem("krustyKrabOrder");
+let currentUser = localStorage.getItem("currentUser");
 
 if (savedOrder !== null) {
   order = JSON.parse(savedOrder);
@@ -47,11 +51,19 @@ function displayReceipt() {
     deliveryFee = order.deliveryFee;
   }
 
+  if (order.orderNumber !== undefined) {
+    receiptNumberText.textContent = order.orderNumber;
+  }
+
   receiptNameText.textContent = order.customerName;
   receiptDateText.textContent = order.date;
   receiptTypeText.textContent = orderType;
   receiptTimeText.textContent = getEstimatedTime(orderType);
   receiptPaymentText.textContent = order.paymentMethod;
+
+  if (order.paymentMethod === "Card" && order.cardLast4 !== undefined && order.cardLast4 !== "") {
+    receiptPaymentText.textContent = "Card ending in " + order.cardLast4;
+  }
 
   if (orderType === "Delivery") {
     receiptAddressText.textContent = order.address;
@@ -80,4 +92,13 @@ function displayReceipt() {
   receiptTotalText.textContent = order.total.toFixed(2);
 }
 
+function showUser() {
+  if (currentUser !== null) {
+    userNameText.textContent = "Hi, " + currentUser;
+    userNameText.hidden = false;
+    loginLink.textContent = "Log out";
+  }
+}
+
 displayReceipt();
+showUser();
