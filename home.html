@@ -29,7 +29,7 @@
             <div class="nav-links">
             <a href="home.html" class="active">Home</a>
             <a href="menu.html">Menu</a>
-            <a href="cart.html">Cart · 4</a>
+            <a href="cart.html" id="cartCount">Cart</a>
             <a href="login.html">Login</a>
             </div>
         </nav>
@@ -48,7 +48,6 @@
             </div>
 
             <div class="hero-media">
-                <div class="video">🍔</div>
 
                 <video autoplay muted loop playsinline><source src="images/reef-burger-hero-christmas.webm" type="video/webm"></video>
 
@@ -65,12 +64,65 @@
         </header>
 
         <section class="favorite-section">
-            
+            <p class="page-label">CREW FAVORITES</p>
+            <h2>The Bikini Bottom Best Sellers</h2>
+            <p class="section-text">The ones everybody keeps coming back for. Add them right from here!</p>
+
+            <div class="favorites" id="favorites"></div>
+
+            <a href="menu.html" class="btn">See the Full Menu</a>
         </section>
 
+        <section class="steps-section">
+            <p class="page-label">HOW IT WORKS</p>
+            <h2>Ordering is Easy as 1, 2, 3</h2>
 
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Pick Your Food</h3>
+                    <p>Browse the menu and add your favorites to the cart.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Check Out</h3>
+                    <p>Enter your name, pay with cash or card, and leave a tip if you want.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Get Your Receipt</h3>
+                    <p>Print your receipt and your Krabby Patty will be ready soon!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-text">
+                <p class="page-label">ABOUT US</p>
+                <h2>Serving Bikini Bottom Since Day One</h2>
+                <p>The Krusty Krab is the most famous restaurant under the sea. Our fry cooks flip every patty fresh, and the secret formula stays locked in the safe.</p>
+                <p>Whether you are coming in after a long day of jellyfishing or just craving a snack, we have something for you.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Visit Us</h3>
+                <p><strong>Address:</strong> 831 Bottom Feeder Lane, Bikini Bottom</p>
+                <p><strong>Hours:</strong> Open daily, 10AM to 10PM</p>
+                <p><strong>Phone:</strong> (555) 123-KRAB</p>
+                <a href="menu.html" class="btn">Order Now</a>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 The Krusty Krab · CSET 120 Final Project</p>
+            <p><a href="manager-login.html">Manager Login</a></p>
+        </footer>
+
+        <a href="cart.html" class="floating-cart"><img src="images/cart-icon.svg" alt="Cart" class="floating-cart-icon"> <span id="floatingCount">0</span></a>
 
         <script src="js/data.js"></script>
         <script src="js/cart.js"></script>
+        <script src="js/menu.js"></script>
+        <script src="js/home.js"></script>
     </body>
 </html>

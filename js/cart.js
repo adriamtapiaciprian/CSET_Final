@@ -7,6 +7,19 @@ if (savedCart !== null) {
 
 function saveCart() {
   localStorage.setItem("krustyKrabCart", JSON.stringify(cart));
+  showCartCount();
+}
+
+function showCartCount() {
+  let cartCount = document.getElementById("cartCount");
+  if (cartCount !== null) {
+    cartCount.textContent = "Cart · " + calculateTotalItem();
+  }
+
+  let floatingCount = document.getElementById("floatingCount");
+  if (floatingCount !== null) {
+    floatingCount.textContent = calculateTotalItem();
+  }
 }
 
 function addToCart(id) {
@@ -90,12 +103,12 @@ for (let i = 0; i < cart.length; i++) {
       <h3>${name}</h3>
       <p>Price: $${price.toFixed(2)}</p>
 
-      <button onclick="decreaseQuantity(${id})">-</button>
+      <button onclick="decreaseQuantity(${id}); displayCart()">-</button>
       <span>${quantity}</span>
-      <button onclick="addToCart(${id})">+</button>
+      <button onclick="addToCart(${id}); displayCart()">+</button>
 
       <p>Total: $${itemTotal.toFixed(2)}</p>
-      <button onclick="removeFromCart(${id})">Remove</button>
+      <button onclick="removeFromCart(${id}); displayCart()">Remove</button>
     </div>`;
 }
 
@@ -183,3 +196,5 @@ function placeOrder() {
 
   window.location.href = "receipt.html";
 }
+
+showCartCount();
