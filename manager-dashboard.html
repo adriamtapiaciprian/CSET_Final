@@ -21,7 +21,8 @@
                     <a href="home.html">Home</a>
                     <a href="menu.html">Menu</a>
                     <a href="cart.html">Cart</a>
-                    <a href="login.html" class="active">Login</a>
+                    <a href="manager-dashboard.html" class="active">Dashboard</a>
+                    <a href="#" id="logoutLink" onclick="logout(event)">Log out</a>
                 </div>
             </nav>
         </header>
@@ -32,6 +33,66 @@
                 <h1>AHOY CAPTAIN!</h1>
                 <p>Keep the favorites fresh and the gallery organized.</p>
             </div>
+
+            <div class="dashboard">
+                <form id="itemForm" class="dashboard-form" onsubmit="saveItem(event)">
+                    <h2 id="formTitle">Add a New Item</h2>
+
+                    <label for="itemName">Name</label>
+                    <input type="text" id="itemName" placeholder="Krabby Patty">
+
+                    <label for="itemPrice">Price</label>
+                    <input type="number" id="itemPrice" step="0.01" min="0" placeholder="6.99">
+
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory">
+                        <option value="">Choose a category</option>
+                        <option value="Burgers">Burgers</option>
+                        <option value="Combos">Combos</option>
+                        <option value="Sides">Sides</option>
+                        <option value="Drinks">Drinks</option>
+                        <option value="Specials">Specials</option>
+                    </select>
+
+                    <label for="itemDescription">Description</label>
+                    <input type="text" id="itemDescription" placeholder="A delicious...">
+
+                    <label for="itemImage">Picture (optional)</label>
+                    <input type="text" id="itemImage" placeholder="images/krabbyPatty1.jpg">
+
+                    <label class="check-label">
+                        <input type="checkbox" id="itemAvailable" checked> Available
+                    </label>
+
+                    <p id="formMessage" class="login-message"></p>
+
+                    <div class="dashboard-buttons">
+                        <button type="submit" class="btn" id="saveButton">Add Item</button>
+                        <button type="button" class="btn btn-gray" id="cancelButton" onclick="cancelEdit()">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="dashboard-list">
+                    <h2>Menu Items (<span id="itemCount">0</span>)</h2>
+                    <input type="text" id="itemSearch" class="search-bar" placeholder="Search Item" oninput="showItems()">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Menu Item</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemTable"></tbody>
+                    </table>
+                    <button type="button" class="btn btn-gray" id="resetButton" onclick="resetMenu()">Reset to Original Menu</button>
+                </div>
+            </div>
         </main>
+
+        <script src="js/data.js"></script>
+        <script src="js/manager-dashboard.js"></script>
     </body>
 </html>
