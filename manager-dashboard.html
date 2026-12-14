@@ -9,7 +9,11 @@
     </head>
     <body>
 
-        <header class="site-header page-header">
+        <header class="site-header page-header ocean-header inner-header">
+            <div class="bubble ocean-bubble ocean-bubble-1"></div>
+            <div class="bubble ocean-bubble ocean-bubble-3"></div>
+            <div class="bubble ocean-bubble ocean-bubble-5"></div>
+
             <nav class="navbar">
                 <a href="home.html" class="logo">
                     <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
@@ -25,15 +29,19 @@
                     <a href="#" id="logoutLink" onclick="logout(event)">Log out</a>
                 </div>
             </nav>
-        </header>
 
-        <main class="page-main">
-            <div class="sidetext manager-hero">
-                <p class="page-label">THE CAPTAIN'S DECK</p>
+            <div class="page-banner wide-banner">
+                <p class="hero-label">THE CAPTAIN'S DECK</p>
                 <h1>AHOY CAPTAIN!</h1>
                 <p>Keep the favorites fresh and the gallery organized.</p>
             </div>
 
+            <svg class="ocean-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,60 C240,120 480,0 720,50 C960,100 1200,20 1440,60 L1440,120 L0,120 Z"></path>
+            </svg>
+        </header>
+
+        <main class="page-main">
             <div class="dashboard">
                 <form id="itemForm" class="dashboard-form" onsubmit="saveItem(event)">
                     <h2 id="formTitle">Add a New Item</h2>

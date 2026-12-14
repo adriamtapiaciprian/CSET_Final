@@ -9,7 +9,11 @@
     </head>
     <body>
 
-        <header class="site-header page-header">
+        <header class="site-header page-header ocean-header inner-header">
+            <div class="bubble ocean-bubble ocean-bubble-1"></div>
+            <div class="bubble ocean-bubble ocean-bubble-3"></div>
+            <div class="bubble ocean-bubble ocean-bubble-5"></div>
+
             <nav class="navbar">
                 <a href="home.html" class="logo">
                     <img src="images/logo_krustykrab.png" alt="Krusty Krab Logo" class="logo-img">
@@ -21,25 +25,35 @@
                     <a href="home.html">Home</a>
                     <a href="menu.html">Menu</a>
                     <a href="cart.html" id="cartCount" class="active">Cart</a>
-                    <a href="login.html">Login</a>
+                    <span id="userName" class="user-name" hidden></span>
+                    <a href="login.html" id="loginLink">Login</a>
                 </div>
             </nav>
+
+            <div class="page-banner">
+                <p class="hero-label">YOUR ORDER</p>
+                <h1>Shopping Cart</h1>
+                <p>Check your food before you head to checkout.</p>
+            </div>
+
+            <svg class="ocean-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,60 C240,120 480,0 720,50 C960,100 1200,20 1440,60 L1440,120 L0,120 Z"></path>
+            </svg>
         </header>
 
         <section class="cart-section">
-
-            <h1>Shopping Cart</h1>
 
             <div class="cart-items" id="cartItems">
 
             </div>
 
-            <div class="cart-summary">
+            <div class="cart-summary ticket">
+                <img src="images/logo_krustykrab.png" alt="Krusty Krab" class="ticket-logo">
                 <h2>Order Summary</h2>
 
                 <p>Items: <span id="totalItems">0</span></p>
 
-                <p>Subtotal: $<span id="subtotal">0.00</span></p>
+                <h3>Subtotal: $<span id="subtotal">0.00</span></h3>
 
                 <button id="checkoutButton" onclick="window.location.href='checkout.html'">Checkout</button>
 

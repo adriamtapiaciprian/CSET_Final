@@ -29,17 +29,19 @@ function showItems() {
     }
 
     let status = "Available";
+    let statusClass = "status-badge";
     if (menuItems[i].available === false) {
       status = "Sold Out";
+      statusClass = "status-badge sold-out";
     }
 
     itemTable.innerHTML += `
       <tr>
-        <td><img src="${menuItems[i].image}" alt="" class="item-thumb">${menuItems[i].name}</td>
+        <td><div class="item-cell"><img src="${menuItems[i].image}" alt="" class="item-thumb"><span>${menuItems[i].name}</span></div></td>
         <td>${menuItems[i].category}</td>
         <td>$${menuItems[i].price.toFixed(2)}</td>
-        <td>${status}</td>
-        <td>
+        <td><span class="${statusClass}">${status}</span></td>
+        <td class="item-actions">
           <button class="small-btn" onclick="editItem(${menuItems[i].id})">Edit</button>
           <button class="small-btn delete-btn" onclick="deleteItem(${menuItems[i].id})">Delete</button>
         </td>
